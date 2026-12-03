@@ -26,14 +26,16 @@
 \maketitle
 \begin{abstract}
 A collector is offered a uniformly sampled batch of coupon types and keeps a
-least-collected type. For every fixed number of required copies, we prove a
-Poisson limit for the centered completion times of individual types, joint
-limits for the last completion times, and convergence of all their fixed
-absolute and mixed polynomial moments. In particular, we identify the linear
-term in the mean and the leading variance. The proof couples the remaining
-collection times, after a fixed fluid time, to independent gamma variables;
-the common clock error is bounded in every fixed $L^p$ norm by the fraction
-of unfinished types. This avoids estimates on a growing fluid-time interval.
+least-collected type. In a single collection, the late arrivals at any
+fixed list of copy levels converge jointly to independent Poisson point
+processes. The last times at those levels converge to independent shifted
+Gumbels. We obtain the joint moments of fixed upper order statistics and
+late counts, including the linear term in the mean completion time and
+its leading variance. After a fixed fluid time we couple all remaining
+arrivals of each type to successive points of one Poisson clock. A common
+error has every fixed $L^p$ norm bounded by a constant times the unfinished
+fraction. An exact two-time calculation shows that a single internal clock
+rarely contributes extremes at two levels.
 The same argument covers sampling with or without replacement, bounded random
 batch sizes, and an additional independent holding probability that may tend
 to one.
@@ -46,8 +48,8 @@ $\{0,\ldots,d\}$, where $d<\infty$ and
 \[
  \mu=\Ebb J>0,\qquad p_+=\Pbb(J>0)>0.
 \]
-Conditional on $J$, sample either a uniform $J$-subset (without replacement)
-or $J$ independent uniform types (with replacement). The convention is fixed
+Conditional on $J$ and the past, the offers are a uniform $J$-subset
+(without replacement) or $J$ independent uniform types (with replacement). The convention is fixed
 throughout the process. A nonempty batch contributes one copy of a
 least-collected offered type; an empty batch contributes none. Repeated
 offers of one type still contribute at most one copy. Any tie rule using only
@@ -103,6 +105,55 @@ The consecutive limiting gaps $\log(S_{j+1}/S_j)$, $1\le j<r$, are independent
 exponentials of rates $j$; their mixed polynomial moments also arise as limits.
 \end{theorem}
 
+Run the same collection through a fixed level $M$. Write $C_{i,n}^{(m)}$
+for the trial of type $i$'s $m$th copy, $D_{j,n}^{(m)}$ for the $j$th
+largest such trial, and $T_{n,m}=D_{1,n}^{(m)}$. Set
+\[
+ B_{n,m}=\log n+(m-1)\log\log n,\qquad \lambda_m=a_\nu/(m-1)!.
+\]
+For upper extremes we use $E=(-\infty,+\infty]$, with
+$y\mapsto e^{-y}$ a homeomorphism onto $[0,\infty)$. A compact subset
+of $E$ is bounded below. Vague convergence tests against continuous
+compactly supported functions on $E$, including functions nonzero at
+$+\infty$. All limiting intensities below give $+\infty$ mass zero.
+
+\begin{theorem}[Joint extremes across copy levels]\label{thm:levels}
+Under the model above, for either sampling convention,
+\[
+ \left(\Xi_{n,m}\right)_{m=1}^M
+ =\left(\sum_{i=1}^n\delta_{\mu C_{i,n}^{(m)}/n-B_{n,m}}\right)_{m=1}^M
+ \ \Longrightarrow\ (\Xi_m)_{m=1}^M
+\]
+in the product of the vague topologies on locally finite point measures
+on $E$. The $\Xi_m$ are independent Poisson point processes with respective
+intensities $\lambda_m e^{-y}\dd y$. Let $S_{m,j}$ be the $j$th arrival of
+a rate-one Poisson process for each $m$, using independent processes at
+different $m$. For any fixed ranks $r_1,\ldots,r_M\ge1$,
+\[
+ \left(\mu D_{j,n}^{(m)}/n-B_{n,m}\right)_{m\le M,\ j\le r_m}
+ \ \Longrightarrow\ \left(\log\lambda_m-\log S_{m,j}\right)_{m\le M,\ j\le r_m}.
+\]
+In particular the centered $T_{n,m}$ have independent limits with
+distribution functions $\exp(-\lambda_m e^{-y})$.
+\end{theorem}
+
+\begin{corollary}[Mixed moments across levels]\label{cor:levelmoments}
+For the centered and scaled ranks in Theorem~\ref{thm:levels}, all mixed
+polynomial moments and all positive absolute norm moments converge.
+One may adjoin finitely many counts $\Xi_{n,m}(A)$ for relatively compact
+Borel sets $A\subset E$ with intensity-zero boundaries. The same moment
+conclusions hold for this enlarged vector with limiting counts $\Xi_m(A)$.
+In particular,
+\[
+ \lim_{n\to\infty}\frac{\mu^2}{n^2}
+ \Cov(D_{j,n}^{(m)},D_{k,n}^{(\ell)})=
+ \begin{cases}
+ \psi_1(\max\{j,k\}), & m=\ell,\\
+ 0, & m\ne\ell .
+ \end{cases}
+\]
+\end{corollary}
+
 \begin{corollary}[Fixed batch size: the Xu--Tang model]\label{cor:xt}
 For $J\equiv g\ge1$, $\mu=g$ and
 \begin{equation}\label{eq:ag}
@@ -117,29 +168,35 @@ Xu and Tang~\cite{XuTang} studied the distinct-batch model and obtained
 $\Ebb D_{1,n}=(n/g)(\log n+(m-1)\log\log n)+O(mn)$.
 For $g=1$, the limiting law reduces to the classical multiple coupon
 collector law of Erd\H{o}s and R\'enyi~\cite{ErdosRenyi}.
-Point-process versions for this classical model, including multiple copies,
-were proved by Ilienko~\cite{Ilienko}.
+Ilienko proved the fixed-copy point-process limit~\cite{Ilienko} and then
+the ordinary collector's joint completion and point-process limits
+\cite[Theorems 3 and 6]{IlienkoExtended}. His collector $r$ is our level
+$m=r+1$. For $J\equiv1$, $\mu=a_\nu=1$, so his centering (with the
+optional vanishing shifts set to zero) and intensity $e^{-y}\dd y/r!$
+agree with ours. He gives the laws on all levels in the product topology.
 Doumas and Spektor~\cite[Theorems 14, 20, 23]{DoumasSpektor} treat the
 one-copy greedy case $m=1$, including refined mean asymptotics, the variance,
 and a Gumbel limit. Their constant $C_g$ equals $(\log a_g)/g$, so their
 centering agrees exactly with ours when $m=1$.
-Our result treats every fixed $m$, the full process of late completions and
-its moments, and the batch-size and sampling extensions above. We make no
-priority claim for the one-copy mean, distribution or variance, or for the
-classical $g=1$ point-process limit. Group-drawing Poisson limits such as
+Theorem~\ref{thm:levels} extends the joint law to interacting greedy
+keep-one batches, with the common amplitude $a_\nu$.
+Guetz's use of second arrival times to obtain a conditional matching
+with rank deadlines in a Luce permutation~\cite{Guetz} motivated keeping
+the intermediate arrivals here. The coupon argument uses independent
+Poisson increments and the greedy transition rates. Group-drawing Poisson limits such as
 those of Schilling and Henze~\cite{SchillingHenze} count all sampled types;
 their retention rule differs from the greedy keep-one rule studied here.
 Fluid methods for coupon-type hitting problems also appear in
 Gast~\cite{Gast}; here the greedy dynamics are interacting, and a comparison
 of their clocks supplies the final passage from fixed-time fluid behavior
-to extinction. The proof below is self-contained apart from standard
-properties of gamma integrals and elementary martingale inequalities,
-whose required estimates are given explicitly.
+to extinction. We use standard facts about Laplace functionals of point
+processes, gamma integrals, and martingale inequalities.
 
 \section{The histogram chain and a fixed-time fluid limit}
 Poissonize trials at rate $n/\mu$ and use $h$ for this continuous time.
-Loads may be capped at $m$: doing so leaves all counts below $m$, and all
-completion times, unchanged. Let $L_j(h)$ count types with load at most $j$,
+Project each load along the original trajectory to its minimum with $m$.
+This projection records every crossing up to $m$, even when the tie rule
+consults past uncapped loads. Let $L_j(h)$ count types with load at most $j$,
 $0\le j\le c$, and set $L_{-1}=0$.
 Define
 \begin{equation}\label{eq:Fn}
@@ -155,9 +212,13 @@ A transition that increments a type of load $j<m$ has total rate
  F_n(L_j)-F_n(L_{j-1}).
 \end{equation}
 Indeed, a batch must avoid all types of load below $j$ and hit at least one
-of load $j$. This event, and the resulting histogram, do not depend on the
-tie rule. Thus the entire histogram process, including the unlabelled
-completion point process, has the same law for every allowed tie rule.
+of load $j$. Conditional on the full past, the probability of each such
+class at the next trial depends only on the counts, and that transition
+decreases $L_j$ alone by one. A batch missing all unfinished types,
+including an empty batch, leaves every count fixed. Iterating this kernel
+gives the same law of the entire histogram trajectory for every allowed
+tie rule. Its jumps in coordinate $j$ record all unlabelled $(j+1)$st
+arrival times jointly over $j$. Labelled histories can depend on the rule.
 We may henceforth break ties uniformly among distinct types of minimum load.
 Every type in a nonempty class of size $N_j=L_j-L_{j-1}$ then has transition rate
 \begin{equation}\label{eq:q}
@@ -274,8 +335,8 @@ $e^h v_j(h)\sim a_\nu h^j/j!$.
 \end{proof}
 
 \section{A simultaneous comparison with independent gamma clocks}
-The following is the main estimate. It concerns all remaining completion
-times, not merely their maximum, and supplies its own moment bounds.
+The following is the main estimate. It controls the time of every remaining
+copy, including those before a type reaches the cap.
 
 \begin{lemma}[Clock comparison]\label{lem:clock}
 Use the symmetric tie rule fixed above, assume $n\ge2d$, and condition on
@@ -288,6 +349,13 @@ actual residual completion times $R_i$ so that
 \begin{equation}\label{eq:clockcoupling}
  G_i\le R_i\le G_i+\Delta\quad\text{for every unfinished }i,
  \qquad 0\le\Delta\le\frac{2C}{n}\sum_{i=1}^K G_i.
+\end{equation}
+More generally, take $P_{i,k}$ to be the $k$th point of one fresh unit-rate
+Poisson process per unfinished type, with independent processes across
+types, and $G_i=P_{i,r_i}$. If $R_{i,k}$ is the elapsed time after $b$
+until its $k$th further copy, then the same $\Delta$ satisfies
+\begin{equation}\label{eq:intermediate}
+ 0\le R_{i,k}-P_{i,k}\le\Delta\qquad(1\le k\le r_i,\ 1\le i\le K).
 \end{equation}
 For every fixed $p\ge1$,
 \begin{equation}\label{eq:clockmoment}
@@ -337,8 +405,8 @@ and the $G_i$ are independent $\operatorname{Gamma}(r_i,1)$ variables.
 Writing $q_i(h)$ for the predictable rate while type $i$ is unfinished,
 continuity of its accumulated internal time gives the exact identity
 \[
- \int_b^{b+R_i}q_i(h)\dd h=G_i,\qquad
- R_i-G_i=\int_b^{b+R_i}(1-q_i(h))\dd h.
+ \int_b^{b+R_{i,k}}q_i(h)\dd h=P_{i,k},\qquad
+ R_{i,k}-P_{i,k}=\int_b^{b+R_{i,k}}(1-q_i(h))\dd h.
 \]
 Only now use sparsity. Let $K(h)=L_c(h)$. It is nonincreasing, and
 \eqref{eq:rates} gives
@@ -347,8 +415,9 @@ $G_i\le R_i\le2G_i$. Define
 \[
  \Delta=\frac Cn\int_b^\infty K(h)\dd h.
 \]
-For each type, its total lost clock time is at most $\Delta$, whence
-$R_i-G_i\le\Delta$. Moreover, by summing the unfinished indicators,
+The rate estimate gives $0\le1-q_i(h)\le CK(h)/n$ throughout each
+of these integrals. Hence \eqref{eq:intermediate} holds simultaneously,
+including $R_i=R_{i,r_i}$. Moreover, by summing the unfinished indicators,
 \[
  \int_b^\infty K(h)\dd h=\sum_{i=1}^K R_i
  \le2\sum_{i=1}^K G_i.
@@ -671,6 +740,187 @@ The remaining integral is $-\psi(1/g)-\gamma$ by the digamma integral
 \cite[\S5.9.16]{DLMF}. The displayed special values follow from the same
 integral, or the standard digamma values in \cite[\S5.4]{DLMF}.
 
+\section{Extremes at several copy levels}\label{sec:levels}
+Fix $M$ and apply the histogram construction and clock comparison with cap
+$M$. When both copies are outstanding, the $m$th copy of a type and its
+$\ell$th copy use two thresholds of the same internal process. We first compute the cost of a double
+exceedance before transferring the entire point measure.
+
+\begin{lemma}[Two levels of one clock]\label{lem:overlap}
+Let $P_k$ be the $k$th point of a rate-one Poisson process. Fix an entrance
+time $b$ and a load $0\le s<m<\ell\le M$. Put $L=\log n$,
+$t=B_{n,m}+x-b$, $u=B_{n,\ell}+y-b$ and $h=u-t$. For $0\le t\le u$,
+\begin{equation}\label{eq:overlap}
+ \Pbb(P_{m-s}>t,\ P_{\ell-s}>u)
+ =e^{-u}\sum_{a=0}^{m-s-1}\frac{t^a}{a!}
+             \sum_{k=0}^{\ell-s-1-a}\frac{h^k}{k!}.
+\end{equation}
+Uniformly for $x,y$ in fixed compact sets, $n$ times this probability is
+$O_{b,M}(L^{-s}(\log L/L)^{\ell-m})$, with the constant also depending
+on those sets.
+\end{lemma}
+\begin{proof}
+Condition on $a$ points by time $t$. The independent increment from $t$
+to $u$ can have at most $\ell-s-1-a$ points. This gives
+\eqref{eq:overlap}. For the asserted range, eventually
+$t\sim L$, $h=(\ell-m)\log L+y-x\sim(\ell-m)\log L$ and
+$ne^{-u}=e^{b-y}L^{-(\ell-1)}$. The $a$th summand after multiplication
+by $n$ is $O(L^{-s}(\log L/L)^{\ell-s-1-a})$.
+The smallest exponent is $\ell-m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:levels}]
+\emph{The conditional independent-clock array.}
+Use symmetric ties and condition on the observed history $\Fcal_b$ up to
+deterministic fluid time $b$, including offers and choices up to that time.
+For type $i$ with capped load $s_i$ define its ideal calendar time at level
+$m$ by $b+P_{i,m-s_i}$ if $s_i<m$, and by $b$ otherwise. Subtract
+$B_{n,m}$ and denote the resulting point measure by $\widehat\Xi_{n,b,m}$.
+On every entrance configuration the construction of Lemma~\ref{lem:clock}
+uses fresh independent processes across types. Already attained levels
+have both ideal and actual centered times at most $b-B_{n,m}\to-\infty$.
+
+For $s<m$, formula \eqref{eq:gammatail} gives, at each fixed $x$,
+\begin{equation}\label{eq:shapetail}
+ nQ_{m-s}(B_{n,m}+x-b)
+ =\frac{e^{b-x}}{(m-s-1)!}\,L^{-s}(1+o(1)).
+\end{equation}
+The estimate is uniform on compact $x$-intervals. For $s=0$ the scaled
+one-type measures therefore converge vaguely on $E$ to
+$e^b e^{-x}\dd x/(m-1)!$. Indeed the tails give convergence on finite
+intervals by subtraction, and their limiting mass above $H$ tends to
+zero as $H\to\infty$. For $s>0$ the scaled measures vanish on each
+upper tail. The deterministic marks from $s\ge m$ also disappear there.
+
+Choose $\phi_m\ge0$ continuous on $E$ with compact support, all supported
+in $[a,+\infty]$ for some real $a$. Write $z_{i,m}=1-e^{-\phi_m}$
+evaluated at the corresponding ideal centered time. For each type,
+\[
+ 0\le\sum_m z_{i,m}-\left(1-\prod_m(1-z_{i,m})\right)
+ \le\sum_{m<\ell}z_{i,m}z_{i,\ell}.
+\]
+The conditional expectation of the right side is $o(1/n)$ uniformly
+over the finitely many loads, by Lemma~\ref{lem:overlap} at the common
+lower endpoint (the random arrival times are diffuse). No independence
+between levels of one type enters this inequality. Put
+$w_i=\Ebb[1-\prod_m(1-z_{i,m})\mid\Fcal_b]$. Equation~\eqref{eq:shapetail}
+gives $\max_i w_i=O_b(1/n)$. Since $L_0(b)/n\to v_0(b)$ in probability,
+\[
+ \sum_i w_i\ \longrightarrow \sum_{m=1}^M\lambda_{b,m}\int_E (1-e^{-\phi_m(x)})e^{-x}\dd x,
+ \qquad \lambda_{b,m}=\frac{e^b v_0(b)}{(m-1)!},
+\]
+in probability. Here and below the density is integrated on the finite
+part of $E$. Conditional independence across types gives the Laplace
+functional $\prod_i(1-w_i)$. Its logarithm differs from $-\sum_i w_i$
+by $O_b(1/n)$. The conditional Laplace functional thus converges in
+probability to the product Poisson functional, and boundedness gives
+convergence of its expectation. Only the initial zero-load fraction
+enters this limit.
+
+\emph{Returning to the greedy clocks.}
+Take $b$ large enough for \eqref{eq:good} with $c=M-1$ and
+$\delta_b=2v_{M-1}(b)$. On its good event every outstanding arrival has
+the same displacement bound \eqref{eq:intermediate}. For $0<\varepsilon\le1$
+the chance of a bad entrance or an error greater than $\varepsilon$ on
+a good entrance has limit superior at most $C_{M,d,1}\delta_b/\varepsilon$.
+Let $\omega(\varepsilon)$ be the largest of the moduli of continuity of
+the $\phi_m$ under ordinary translations of their finite arguments.
+It tends to zero since the functions vanish far to the left and have a
+finite limit at $+\infty$. Outside those error events, a pair contributing
+to either test has its ideal point in $[a-1,+\infty]$. The total test
+discrepancy is bounded by $\omega(\varepsilon)$ times the ideal count
+there, summed over levels. Directly from \eqref{eq:shapetail} and bounded
+convergence of the expected zero-load fraction, this count has mean tending
+at fixed $b$ to $e^{1-a}\sum_m\lambda_{b,m}$. Thus the limit superior in
+$n$ of the difference in absolute value of the actual and ideal Laplace
+functionals is at most
+\[
+ C_{M,d,1}\delta_b/\varepsilon
+  +\omega(\varepsilon)e^{1-a}\sum_{m=1}^M\lambda_{b,m}.
+\]
+This bound uses the unconditional ideal count; conditioning on a small
+future clock error could destroy its product law. By Lemma~\ref{lem:fluid},
+$\delta_b\to0$ and $\lambda_{b,m}\to\lambda_m$. Send $b\to\infty$ at fixed
+$\varepsilon$, then $\varepsilon\downarrow0$. The Poissonized vector has the
+asserted Laplace limit, which determines vague convergence on the finite
+disjoint union of the level spaces.
+
+\emph{One trial clock and the last ranks.}
+Embed one discrete sequence with symmetric ties in an independent
+rate-$n/\mu$ trial clock. The resulting histogram has the Poissonized law
+just proved. With $N=T_{n,M}$ the last trial needed, write
+\[
+ H_n=\frac\mu n\max_{k\le N}\left|\sum_{h=1}^k(U_h-1)\right|.
+\]
+Equation~\eqref{eq:depois} at cap $M$ gives
+$\Ebb H_n^{2q}=O((\log n/n)^q)$ for each integer $q\ge1$.
+All the actual centered points in all $M$ levels move by at most $H_n$.
+The Poissonized counts on $[a-1,+\infty]$ are tight by the point-process
+limit and its diffuse intensity. On $H_n\le\varepsilon$ they bound the
+test discrepancy after multiplication by $\omega(\varepsilon)$.
+Truncating this tight count and then letting $\varepsilon\downarrow0$
+transfers the Laplace limit to discrete time. Histogram trajectory
+invariance transfers it to every allowed tie rule.
+
+On $E$, taking any fixed number of largest points is continuous at simple
+configurations having enough points and none at $+\infty$. To see this,
+isolate the required points in disjoint intervals above a finite cutoff
+with no atom on the boundaries. Counts there, including the upper tail
+above the largest interval, are eventually constant under vague convergence.
+The limiting Poisson processes satisfy these conditions almost surely.
+Under $z=\lambda_m e^{-x}$ their ordered points become successive arrivals
+of independent unit-rate Poisson processes on $(0,\infty)$. This proves
+the asserted joint rank and maximum laws.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:levelmoments}]
+The point-process theorem gives joint weak convergence of the ranks and
+counts, since evaluation on each of the specified continuity sets is
+almost surely continuous. For the ranks, Theorem~\ref{thm:main} already
+bounds every fixed absolute moment in the discrete normalization at each
+level. Summing over the finite set of levels bounds the corresponding
+power of the maximum norm.
+
+For the counts we need an additional bound. It suffices to bound moments
+of the number above any fixed lower endpoint $a$ at a given level.
+Use one fixed admissible $b$. On the good entrance event the sum of
+terminal thresholds has conditional law $\operatorname{Gamma}(s,1)$,
+where $s\le Mn$. Take $D=4CM$. From \eqref{eq:clockcoupling} and the
+gamma moment generating function at $1/2$,
+\[
+ \Pbb(A_{n,b}\cap\{\Delta>D\})\le e^{-Mn}2^{Mn}.
+\]
+The empty state has zero error. On $A_{n,b}\cap\{\Delta\le D\}$ the
+Poissonized count on $[a,+\infty]$ is at most the ideal count above
+$a-D$ (including its endpoint). Given $\Fcal_b$, the latter is a sum
+of independent indicators for this level, each with probability at most
+$C_{b,a,D,M}/n$ by \eqref{eq:shapetail} for large $n$.
+Its conditional exponential moment at one is bounded by
+$\exp((e-1)C_{b,a,D,M})$. On the discarded events the count is at most
+$n$, and their probability is exponentially small by \eqref{eq:good}
+and the preceding estimate. This bounds every fixed count moment in
+Poissonized time. For discrete trials, the count is bounded by the
+Poissonized count above $a-1$ when $H_n\le1$. For every $p>0$ its
+$p$th moment on $H_n>1$ is at most
+$n^p\Ebb H_n^{2q}=o(1)$ on choosing an integer $q>p$.
+
+The enlarged finite vector therefore has bounded absolute norm moments
+of every fixed order. For a polynomial of degree $k$ or a norm power $p$,
+a norm bound of order $q>\max\{1,k,p\}$ gives uniform integrability and
+allows truncation in the joint weak limit. Covariance follows by applying
+this to degree two and using independence across levels and
+\eqref{eq:cov} within a level.
+\end{proof}
+
+If the collection is continued indefinitely, these fixed-level laws also
+give convergence of the full sequence of point measures in the countable
+product topology. In fact each marginal sequence is tight, so for any
+$\eta>0$ choose a compact set of measures at level $m$ with failure
+probability at most $\eta 2^{-m}$ uniformly in $n$. Their product is
+compact, and the finite projections proved above identify every
+subsequential limit. This formulation gives no estimate uniform in a
+level chosen as a function of $n$.
+
 \section{Further consequences and scope}
 \begin{corollary}[A finite sparse-state mean bound]\label{cor:finite}
 Start from any deterministic state with $K$ unfinished types, residual quotas
@@ -714,14 +964,13 @@ For fixed $j$,
 \]
 \end{corollary}
 \begin{proof}
-Vague convergence alone would not control an unbounded interval.
-Instead, truncate the interval $(y,\infty)$ at $M$. The probability that a
-point lies above $M$ is the upper tail of the largest point; convergence of
-that maximum makes its limiting upper bound tend to zero as $M\to\infty$.
-The Poisson limit has no atom at $y$ or $M$. Apply the bounded-interval
-point-process limit, then remove the truncation. The displayed formula is
-the probability that this Poisson count is at most $j-1$.
-The rounding error is at most $\mu/n$ and does not affect these limits.
+The set $(y,+\infty]$ is a relatively compact continuity set in the
+space $E$ of Theorem~\ref{thm:levels}. Its count is exactly the number
+unfinished at the stated integer trial, since an integer exceeds a real
+threshold precisely when it exceeds its floor. Its limiting Poisson mean
+is $\lambda e^{-y}$. The event in the displayed formula says this count
+is at most $j-1$. Corollary~\ref{cor:levelmoments} also gives its moments
+jointly with counts observed at other fixed levels and offsets.
 \end{proof}
 
 \begin{corollary}[Additional independent holding]\label{cor:holding}
@@ -735,6 +984,9 @@ In particular the mean and covariance scales are $n/(p_n\mu)$ and its
 square, respectively. The unfinished-count limit of
 Corollary~\ref{cor:counts} holds at trial
 $\lfloor(n/(p_n\mu))(B_n+y)\rfloor$.
+The joint point and moment laws of Theorem~\ref{thm:levels} and
+Corollary~\ref{cor:levelmoments} hold with the same time rescaling at
+every level.
 The finite mean bound of Corollary~\ref{cor:finite} holds with both its
 comparison mean and its additive error divided by $p_n$.
 \end{corollary}
@@ -747,7 +999,13 @@ of every fixed order are bounded uniformly in $p_n$: for example
 $\Pbb(p_nV_\ell>x)\le e^{1-x}$ for $x\ge0$.
 The same moment expansion and maximal inequality as in
 \eqref{eq:depois} show that the uniform scaled clock error tends to zero in
-every fixed $L^p$. Transfer all conclusions as before.
+every fixed $L^p$. Stopping this one clock at the active trial $T_{n,M}$
+covers all lower levels. Its $2q$th error moment is
+$O((\log n/n)^q)$ uniformly in $p_n$, by the same estimate.
+The test, rank and exceptional count bounds in
+Section~\ref{sec:levels} therefore apply also to the held process.
+One can use symmetric ties in this embedding and then apply the
+histogram kernel argument to total trials.
 For the finite mean bound, conditioning on the active-trial count gives
 $\Ebb D^{(p)}_{\rm rem}=\Ebb D_{\rm rem}/p_n$ exactly.
 For comparison, finite variances are not simply divided by $p_n^2$:
@@ -791,6 +1049,18 @@ Convergence of point processes associated with coupon collector's and
 Dixie cup problems,
 \emph{Electronic Communications in Probability} \textbf{24} (2019), paper 51.
 \href{https://doi.org/10.1214/19-ECP263}{doi:10.1214/19-ECP263}.
+
+\bibitem{IlienkoExtended}
+A. Ilienko,
+Limit theorems in the extended coupon collector's problem,
+\emph{Modern Stochastics: Theory and Applications} \textbf{14} (2027),
+1--21, published online in 2026.
+\href{https://doi.org/10.15559/26-VMSTA306}{doi:10.15559/26-VMSTA306}.
+
+\bibitem{Guetz}
+A. Guetz,
+Cycles of Luce Permutations Along a Temperature Path, manuscript (2026).
+\href{https://learnedresponselabs.github.io/papers/luce_cycles_temperature_path.html}{Author's paper and source}.
 
 \bibitem{SchillingHenze}
 J. Schilling and N. Henze,

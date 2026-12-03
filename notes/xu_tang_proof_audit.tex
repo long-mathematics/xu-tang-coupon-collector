@@ -20,8 +20,9 @@ gamma-clock comparison. It distinguishes proof gaps from false conclusions
 and repairs a reusable martingale inequality. The companion paper,
 \emph{Extremes and Moments in Greedy Coupon Collection}, contains the complete
 replacement proof for the fixed-parameter completion results. The old
-moving-tail fluctuation program is not an input to that proof. A final
-section records a second, adversarial review of the replacement itself.
+moving-tail fluctuation program is not an input to that proof. The last two
+sections audit the replacement proof and its extension to several
+copy levels in a single collection.
 \end{abstract}
 
 \section{Scope and lineage}
@@ -317,4 +318,78 @@ identities; independence and asymptotic moment convergence rest on the
 written arguments above. No unresolved gap was identified in the repaired
 fixed-parameter theorem. This judgment does not certify growing-parameter
 extensions or replace independent peer review.
+\section{Joint completion limits across copy levels}
+The extension concerns the times at which each load class is crossed in
+one common greedy collection. Two independent proof reviews examined the
+clock construction and the extreme-value transfer, respectively. The
+following details specify the dependence and the estimates that survive
+both reviews.
+
+\paragraph{Capping and ties.}
+Project the original loads onto $\{0,\ldots,M\}$. The coordinate counting
+loads at most $m-1$ jumps down exactly at each $m$th-copy arrival. Its
+transition probability conditional on the full past depends only on the
+histogram. This identifies the joint unlabelled law under all allowed
+ties. Replaying a tie rule on truncated information can change even the
+realized histogram for the same offers. For example take $M=1$, three
+types, and a rule that selects the largest eligible label unless a load
+has exceeded one, after which it selects the smallest. Offers
+$\{1\},\{1\},\{2,3\},\{2\}$ give different fourth histograms under that
+replay. Under fresh uniform offers both rules induce the same histogram
+law. The labelled clock construction uses symmetric ties.
+
+\paragraph{All remaining arrivals.}
+At the elapsed time $R_{i,k}$ of the $k$th further copy, the internal
+time equals $P_{i,k}$, the $k$th point of the same rate-one process.
+The accumulated loss $R_{i,k}-P_{i,k}$ is nonnegative and nondecreasing
+in $k$. In a sparse entrance state every loss is at most
+$(C/n)\int_b^\infty K(h)\,\mathrm dh$, where $K(h)$ counts types still
+below $M$. The integral equals the sum of their residual times to level
+$M$. Each of these is at most twice its terminal internal threshold.
+The resulting gamma moment bound uses the sum of the terminal shapes
+once, regardless of how many intermediate times are observed. Random
+thresholds remain independent across types conditional on the entrance
+history. The actual waits share the evolving histogram.
+
+\paragraph{Two extremes from one clock.}
+For $s<m<\ell$ and thresholds $t<u$, the overlap is computed by
+conditioning on $N(t)=a\le m-s-1$ and requiring
+$N(u)-N(t)\le\ell-s-1-a$. At the respective centerings the time gap is
+$(\ell-m)\log\log n+O(1)$. With $L=\log n$, the expected number of
+double exceedances in any entrance class is bounded by a constant times
+$L^{-s}(\log L/L)^{\ell-m}$. The one-level contribution from any positive
+load is already $O(L^{-s})$. Thus all levels have the same source of
+amplitude, the zero-load fraction, even though their limiting clouds
+are independent. The estimates are uniform on compact threshold ranges
+at fixed $b$.
+
+\paragraph{Order of limits and moments.}
+Conditional Laplace factors multiply only across different types.
+Their randomness from the histogram disappears by fixed-time concentration.
+Given a common test support bounded below by $a$, the limiting expected
+ideal count above $a-1$ is
+$e^{1-a}e^b v_0(b)\sum_{m\le M}1/(m-1)!$, bounded as $b\to\infty$.
+This permits $n\to\infty$ at fixed $b$, then $b\to\infty$ and finally
+the test displacement tolerance to decrease to zero. Including $+\infty$
+in the state space makes the upper ranks and the late counts accessible
+from the same limit. The independent trial calendar through $T_{n,M}$
+controls all levels at once.
+
+Centered rank moments use the single-level uniform bounds. For counts,
+fix one sparse cutoff. The chance that the common clock loss exceeds
+$4CM$ on a good entrance is at most $(2/e)^{Mn}$ by the conditional
+terminal gamma bound. The bad entrance also has exponentially small
+probability. Otherwise an ideal count above a shifted threshold dominates
+the actual upper count, and its conditional Bernoulli sum has bounded
+moments of every order. The discrete calendar contributes at most
+$O(n^{p-q}(\log n)^q)$ to the $p$th count moment on displacements above
+one, for any integer $q>p$. These bounds give uniform integrability of
+all fixed mixed rank and count moments.
+
+The accompanying exact checks use terminal-count conditioning as a
+second calculation of 175 overlaps. They test the common bound at
+4,640 arrivals on 960 rational clock paths and compare whole class-jump
+histories under biased ties and capping. The fixed-level proof also gives
+countable product convergence. Controlling levels selected as a function
+of $n$ would require uniform estimates on shapes, sparsity and overlaps.
 \end{document}
