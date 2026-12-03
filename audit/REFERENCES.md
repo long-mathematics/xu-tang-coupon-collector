@@ -23,11 +23,11 @@ checked again before journal or arXiv submission.
 
 | Source | Model and result | Consequence for this manuscript |
 | --- | --- | --- |
-| Xu–Tang (2011) | Fixed distinct batch, keep a least-collected type, collect `m` complete sets; first two mean terms with `O(mn)` remainder and exact finite computation. | Original problem and exact histogram algorithm must be credited. |
+| Xu–Tang (2011) | Fixed distinct batch, keep a least-collected type, collect $m$ complete sets; first two mean terms with $O(mn)$ remainder and exact finite computation. | Original problem and exact histogram algorithm must be credited. |
 | Doumas–Spektor (2026), Problem II | Same fixed distinct-batch greedy rule, **one** complete set; refined mean, Gumbel law and variance. | The one-copy law, sharp mean and variance are known; their centering constant equals ours. |
-| Erdős–Rényi (1961) | Ordinary single-draw collection with fixed multiplicity. | The `g=1` limiting distribution is classical. |
-| Ilienko (2019) | Point process of each type's fixed-order arrival in the ordinary collector. | The `g=1` point-process theorem is known, including multiple copies. |
-| Ilienko (online 2026), Theorems 3 and 6 | Independent joint completion limits and a multilevel point-process limit for ordinary uniform single draws. | Both joint distribution statements are prior results for `J=1`. |
+| Erdős–Rényi (1961) | Ordinary single-draw collection with fixed multiplicity. | The $g=1$ limiting distribution is classical. |
+| Ilienko (2019) | Point process of each type's fixed-order arrival in the ordinary collector. | The $g=1$ point-process theorem is known, including multiple copies. |
+| Ilienko (online 2026), Theorems 3 and 6 | Independent joint completion limits and a multilevel point-process limit for ordinary uniform single draws. | Both joint distribution statements are prior results for $J=1$. |
 | Schilling–Henze (2021) | Uniform group drawings; counts of types sampled fewer than a fixed number of times have Poisson limits. | Groups are recorded without the greedy keep-one retention rule; this is a related but different process. |
 | Gast (2011) | Fluid approximations to hitting times for collections of identical component chains. | Related methodology; does not provide the interacting greedy completion theorem used here. |
 
@@ -40,7 +40,7 @@ Journal of Applied Probability 48 (2011), 1081–1094.
 [author-hosted paper](https://people.ece.cornell.edu/atang/pub/11/Coupon_collector.pdf).
 
 The mean expansion is
-`(n/g)[log n + (m−1) log log n] + O(mn)`.
+$(n/g)[\log n+(m-1)\log\log n]+O(mn)$.
 The finite-state computation is already part of their contribution.
 The arXiv record is their original preprint, first submitted in 2010; it
 does not identify an arXiv submission of the present manuscript.
@@ -58,11 +58,9 @@ Problem II collects one complete set. Theorem 14 gives the mean expansion,
 Theorem 20 the Gumbel law and Theorem 23 the variance asymptotics.
 Equation (70) and Remark 15 identify
 
-```text
-C_g = ∫₀¹ [1/(1−(1−x)^g) − 1/(g x)] dx
-    = [−ψ(1/g) − γ − log g]/g
-    = (log a_g)/g.
-```
+$$
+C_g=\int_0^1\left[\frac{1}{1-(1-x)^g}-\frac{1}{gx}\right] dx=\frac{-\psi(1/g)-\gamma-\log g}{g}=\frac{\log a_g}{g}.
+$$
 
 Thus its one-copy centering agrees with this paper's. The introduction,
 Problem II and the cited statements were read in the full primary text.
@@ -90,12 +88,12 @@ ordinary single-draw special case, not a full audit of that paper's proof.
 Andrii Ilienko, *Limit theorems in the extended coupon collector’s problem*,
 Modern Stochastics: Theory and Applications 14 (2027), 1–21, published online
 2026-08-11. The ordinary model records each independent uniform draw. Its
-collector indexed by `r` completes when every type has occurred `r+1` times.
+collector indexed by $r$ completes when every type has occurred $r+1$ times.
 Theorem 3 gives independent Gumbel limits in the countable product topology.
 Theorem 6 gives the associated unthinned discrete point process on all levels.
-Equation (47) centers level `r` by `log n + r log log n` with an optional
-vanishing shift. Taking that shift to be zero, `m=r+1` and `J=1` gives
-exactly our ordinary specialization, including intensity `exp(−x) dx/r!`.
+Equation (47) centers level $r$ by $\log n+r\log\log n$ with an optional
+vanishing shift. Taking that shift to be zero, $m=r+1$ and $J=1$ gives
+exactly our ordinary specialization, including intensity $e^{-x} dx/r!$.
 Theorem 4 concerns a separate thinning construction. [Journal text](https://vmsta.org/journal/VMSTA/article/358/text)
 · [2020 preprint](https://arxiv.org/abs/2002.00650)
 
@@ -119,7 +117,7 @@ coupon collector's problem with group drawings*, Journal of Applied
 Probability 58 (2021), 966–977.
 [DOI and publisher abstract](https://doi.org/10.1017/jpr.2021.15).
 The primary abstract concerns sampled subsets and the number of types
-sampled at most `c−1` times. It does not describe choosing and keeping only
+sampled at most $c-1$ times. It does not describe choosing and keeping only
 one least-collected type. The publisher abstract and metadata were
 inspected; no claim of a full proof review is made.
 

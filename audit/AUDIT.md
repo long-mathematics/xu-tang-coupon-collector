@@ -40,9 +40,9 @@ equations and counterexamples behind these findings.
 | The count-decrement martingale sign is inconsistent in representation formulas. | State the convention correctly in the audit; derive the replacement directly from exact transition rates. |
 | A logarithmic-power cushion from the envelope is omitted in a later use. | Do not use that envelope in the new proof. |
 | A density-scale envelope is used to claim a square-root-scale quadratic remainder bound. | Exhibit the failed scale comparison; replace the nonlinear remainder analysis by an integrated clock error. |
-| A barrier exponent is claimed to be of order `log n` where the allowed variance scale gives only constant order. | Record the invalid inference and reported later repair; avoid either envelope version in the replacement. |
-| Smallness in probability and good-event conditional estimates are used for unconditional factorial moments. | Use bounded Laplace tests for laws and explicit gamma tails plus `L^p` comparison for moments. |
-| The one-copy entrance convention is mixed with the general entrance formula. | One gamma argument covers every `m ≥ 1`. |
+| A barrier exponent is claimed to be of order $\log n$ where the allowed variance scale gives only constant order. | Record the invalid inference and reported later repair; avoid either envelope version in the replacement. |
+| Smallness in probability and good-event conditional estimates are used for unconditional factorial moments. | Use bounded Laplace tests for laws and explicit gamma tails plus $L^p$ comparison for moments. |
+| The one-copy entrance convention is mixed with the general entrance formula. | One gamma argument covers every $m\ge1$. |
 | A singleton atom of a Poisson law is used as a continuity set. | Use a continuity interval or the discrete topology. |
 | Stopping at a variance threshold can include an overshoot. | Supply a correct predictable-truncation martingale lemma. |
 | A buffered square-root bound is described in language suggestive of a normal CLT. | Make no moving-histogram normal-limit claim. |
@@ -55,7 +55,7 @@ fixed-parameter completion theorem.
 1. **Exact chain.** The class transition rate is the difference of two
    avoidance probabilities. Histogram transitions do not depend on the tie
    rule. Under symmetric ties the rate of each unfinished type is at most
-   one and at least `1 − C K/n` when `K` types remain and `n ≥ 2d`.
+   one and at least $1-CK/n$ when $K$ types remain and $n\ge2d$.
 2. **Fixed time.** A bounded-jump martingale inequality and Gronwall give
    exponential concentration around a finite triangular ODE on each fixed
    interval. Separation of the base equation identifies the amplitude;
@@ -63,17 +63,17 @@ fixed-parameter completion theorem.
 3. **Sparse state.** Independent Poisson drivers give independent residual
    gamma clocks. Every actual remaining time lies between its gamma clock
    and that clock plus a common error. The error is bounded by
-   `(2C/n) sum G_i`, hence is `O(K/n)` in each fixed `L^p` norm.
+   $(2C/n)\sum_i G_i$, hence is $O(K/n)$ in each fixed $L^p$ norm.
 4. **Extremes.** Conditional Laplace products identify the Poisson limit.
    Explicit upper and lower tails control all moments of the largest fixed
    number of points. Lower gamma shapes contribute no points in this window.
 5. **Transfer.** First take the population limit at fixed entrance time,
    then send that entrance time to infinity. The common error tends to zero
-   in `L^p`. Exponentially rare bad entrance states are controlled by coarse
+   in $L^p$. Exponentially rare bad entrance states are controlled by coarse
    global completion moments.
 6. **Discrete time.** An independent exponential clock and a maximal moment
    estimate change every completion time by an error tending to zero in
-   every fixed `L^p` norm after scaling. The same method treats independent
+   every fixed $L^p$ norm after scaling. The same method treats independent
    geometric holding clocks uniformly in their activation probability.
 7. **Consequences.** Gamma and beta identities give the explicit means,
    covariances and independent limiting gaps. A truncation argument handles
