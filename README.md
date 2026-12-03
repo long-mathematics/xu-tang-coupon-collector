@@ -14,6 +14,10 @@ keep one least-collected type. The target is a fixed number of complete sets.
   and [further directions](audit/FURTHER_DIRECTIONS.md)
 - [Adversarial review of the replacement proof](audit/ADVERSARIAL_REVIEW.md)
 
+## Joint copy-threshold research handoff
+
+[Joint limits across fixed copy thresholds](notes/joint_copy_thresholds.md) develops a proposed extension of the existing Gamma-clock comparison, states the simultaneous-coupling and moment tasks, and cites the known ordinary-coupon result. The proposed greedy joint theorem is not yet part of the canonical manuscript.
+
 ## Main result
 
 For a fixed batch size `g` and fixed target multiplicity `m`, let `T_n`
