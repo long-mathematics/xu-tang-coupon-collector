@@ -1,0 +1,26 @@
+{
+  "title": "Extremes and Moments in Greedy Coupon Collection",
+  "service": "Hexagon",
+  "identifier": "2612.00343v1",
+  "status": "submitted",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-03 18:00:22",
+  "submitted_repository_commit": "f2402c5edfe1391e1964f85728d463c13452c332",
+  "source_files": [
+    "paper/extremes_and_moments_in_greedy_coupon_collection.tex"
+  ],
+  "source_sha256": "4b3322e2970fb87acaff683e1731b5acad83526ecbd65c62015207c0ffdf33b6",
+  "source_zip_sha256": "056d52d0a3a5f85974da624a900e9e91221850b66626d60af6d0384bf8de16ea",
+  "review_bundle_sha256": "14cd1f0cb447896bc85dc648ab242a821dd7b66e22c29fa5a9b3ba67ce360207",
+  "server_source_tree_sha256": "cf82036d4351170f28faeb1c7bb68858fb02b66a4e5cf3d233979a651411e518",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00343v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 15,
+    "preview_layout_text_matches_repository": true
+  },
+  "note": "Hexagon issued a submission receipt. Public release is a separate service decision."
+}

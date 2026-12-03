@@ -14,6 +14,8 @@ keep one least-collected type. A single collection is observed at several fixed 
   and [further directions](audit/FURTHER_DIRECTIONS.md)
 - [Adversarial review of the replacement proof](audit/ADVERSARIAL_REVIEW.md)
 
+Submitted to Hexagon as `2612.00343v1` on 3 December 2026. Public release is pending. [Source and validation receipt](submissions/greedy-coupon-2612.00343v1.json)
+
 ## Joint copy levels
 
 In a single greedy collection, the centered point processes of late arrivals at
