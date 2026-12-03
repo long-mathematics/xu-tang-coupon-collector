@@ -10,8 +10,8 @@ The proof takes the population limit first at fixed fluid time and then
 sends that time to infinity. A rate would require estimates uniform in a
 growing entrance time: concentration, the gamma-array approximation and the
 amplitude error would need to be balanced together. For two fixed levels
-separated by `k` the ideal same-type double-exceedance term has order
-`(log log n / log n)^k` for initially empty types. A quantitative greedy
+separated by $k$ the ideal same-type double-exceedance term has order
+$(\log\log n/\log n)^k$ for initially empty types. A quantitative greedy
 rate would also have to account for the common displacement and the
 random entrance histogram. The clock lemma already
 gives a quantitative error conditional on a sparse state, but this alone is
@@ -22,8 +22,8 @@ work rather than presented as new for every parameter choice.
 ## Growing target multiplicity or batch size
 
 The gamma extreme-value calculation uses a fixed integer shape. Growing
-`m` changes its tail and centering. Countable product convergence controls
-fixed coordinate projections, while a level selected with `n` requires a
+$m$ changes its tail and centering. Countable product convergence controls
+fixed coordinate projections, while a level selected with $n$ requires a
 uniform estimate. For a growing family one must also control the sum over
 all overlap pairs and find an entrance at which the highest level is sparse.
 Growing batch sizes change the rate constants and fluid estimates. Neither follows by substituting a sequence

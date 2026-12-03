@@ -16,11 +16,13 @@ keep one least-collected type. A single collection is observed at several fixed 
 
 Submitted to Hexagon as `2612.00343v1` on 3 December 2026. Public release is pending. [Source and validation receipt](submissions/greedy-coupon-2612.00343v1.json)
 
+For a future edition, check the receipt and the latest status of Hexagon work `2612.00343`. A matching source checksum identifies the deposited manuscript. Submit any revised manuscript through the existing work’s revision process.
+
 ## Joint copy levels
 
 In a single greedy collection, the centered point processes of late arrivals at
 any fixed list of copy levels converge to independent Poisson processes. At
-level `m` the intensity is `a_ν exp(−y) dy / (m−1)!`. The last completion at
+level $m$ the intensity is $a_\nu e^{-y} dy/(m-1)!$. The last completion at
 each level therefore has a shifted Gumbel limit independent of the other
 levels. The paper proves convergence of all mixed polynomial moments for
 fixed upper ranks and late counts. The joint laws use one independent trial
@@ -32,25 +34,22 @@ records the checks on dependence, ties and moments.
 
 ## Main result
 
-For a fixed batch size `g` and fixed target multiplicity `m`, let `T_n`
+For a fixed batch size $g$ and fixed target multiplicity $m$, let $T_n$
 be the number of trials to finish, and put
 
-```text
-B_n = log n + (m−1) log log n
-a_g = exp(−γ − ψ(1/g) − log g)
-λ   = a_g / (m−1)!
-```
+$$
+B_n=\log n+(m-1)\log\log n,\qquad a_g=\exp(-\gamma-\psi(1/g)-\log g),\qquad \lambda=\frac{a_g}{(m-1)!}.
+$$
 
-Then `g T_n/n − B_n` converges to a Gumbel variable shifted by `log λ`,
+Then $gT_n/n-B_n$ converges to a Gumbel variable shifted by $\log\lambda$,
 with convergence of every fixed absolute moment. In particular,
 
-```text
-E T_n   = (n/g) [B_n + log λ + γ + o(1)]
-Var T_n = (n/g)² [π²/6 + o(1)].
-```
+$$
+\mathbb{E}T_n=\frac{n}{g}[B_n+\log\lambda+\gamma+o(1)],\qquad \mathrm{Var}(T_n)=\left(\frac{n}{g}\right)^2[\pi^2/6+o(1)].
+$$
 
 The centered completion times of individual types converge to a Poisson
-point process with intensity `λ exp(−y) dy`. The paper also identifies the
+point process with intensity $\lambda e^{-y} dy$. The paper also identifies the
 joint law, covariance matrix and independent limiting gaps of the last
 finitely many completions, with convergence of all mixed polynomial moments.
 
@@ -64,7 +63,7 @@ mean approximation with an explicit error bound.
 
 The earlier long proof assemblies are replaced by fixed-time fluid
 concentration followed by a simultaneous comparison with independent gamma
-clocks. The clock error is controlled in every fixed `L^p` norm by the
+clocks. The clock error is controlled in every fixed $L^p$ norm by the
 unfinished fraction. Explicit extreme-value tails supply the moment control
 that was conditional in the older drafts. A separate moving-histogram
 fluctuation program is not needed for these completion results and is not

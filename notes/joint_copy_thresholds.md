@@ -4,17 +4,17 @@ The [canonical paper](../paper/extremes_and_moments_in_greedy_coupon_collection.
 
 ## Result
 
-Each trial offers an independent batch of uniform types, sampled either as a subset or with replacement. Its size has a fixed law $\nu$ on $\{0,\ldots,d\}$ with $\mu=\mathbb E J>0$. A nonempty batch contributes one least-collected offered type. Ties may use the current offers and the past. Fix $M$ independently of $n$, and continue the collection through level $M$. Write $C_{i,n}^{(m)}$ for the trial of type $i$'s $m$th copy and $T_{n,m}$ for the last such trial. With
+Each trial offers an independent batch of uniform types, sampled either as a subset or with replacement. Its size has a fixed law $\nu$ on $\lbrace 0,\ldots,d\rbrace$ with $\mu=\mathbb E J>0$. A nonempty batch contributes one least-collected offered type. Ties may use the current offers and the past. Fix $M$ independently of $n$, and continue the collection through level $M$. Write $C_{i,n}^{(m)}$ for the trial on which type $i$ receives copy number $m$ and $T_{n,m}$ for the last such trial. With
 
 $$
 B_{n,m}=\log n+(m-1)\log\log n,\qquad
 f(x)=\frac{1-\mathbb E(1-x)^J}{\mu},\qquad
-a_\nu=\exp\!\int_0^1\left(\frac{1}{f(x)}-\frac1x\right)dx,
+a_\nu=\exp\int_0^1\left(\frac{1}{f(x)}-\frac1x\right)dx,
 $$
 
 the point measures $\sum_i\delta_{\mu C_{i,n}^{(m)}/n-B_{n,m}}$ converge jointly in the product vague topology on $(-\infty,+\infty]$ to independent Poisson processes with intensities $\lambda_m e^{-x}dx$, where $\lambda_m=a_\nu/(m-1)!$. Each has zero mass at $+\infty$. The centered maxima converge jointly to independent $G_m$ with $\mathbb P(G_m\le x)=\exp(-\lambda_m e^{-x})$.
 
-All mixed polynomial moments of any fixed vector of upper ranks and late counts converge. For counts, the sets are bounded below and have intensity-zero boundaries. In particular $(\mu/n)^2\operatorname{Cov}(T_{n,m},T_{n,\ell})\to0$ for distinct fixed levels. A consequence visible in consecutive completion times is
+All mixed polynomial moments of any fixed vector of upper ranks and late counts converge. For counts, the sets are bounded below and have intensity-zero boundaries. In particular $(\mu/n)^2\mathrm{Cov}(T_{n,m},T_{n,\ell})\to0$ for distinct fixed levels. A consequence visible in consecutive completion times is
 
 $$
 \frac{\mu(T_{n,2}-T_{n,1})}{n}-\log\log n
@@ -25,13 +25,13 @@ where the $E_j$ are independent unit exponentials. This is a standard logistic l
 
 ## Where the independence enters
 
-At a fixed fluid time $b$ project the history to its histogram below $M$. The downward jumps in the coordinate counting loads at most $m-1$ record the entire unlabelled list of $m$th-copy times. This trajectory has a tie-invariant kernel, so symmetric ties suffice for the labelled construction. In a state with $K$ unfinished types use one fresh Poisson process per unfinished type. If its initial load is $s_i$, write $P_{i,k}$ for its $k$th threshold and $R_{i,k}$ for the actual elapsed time to that copy. On the sparse entrance event the rate bounds give
+At a fixed fluid time $b$ project the history to its histogram below $M$. The downward jumps in the coordinate counting loads at most $m-1$ record the entire unlabelled list of arrival times for copy number $m$. This trajectory has a tie-invariant kernel, so symmetric ties suffice for the labelled construction. In a state with $K$ unfinished types use one fresh Poisson process per unfinished type. If its initial load is $s_i$, write $P_{i,k}$ for its threshold at index $k$ and $R_{i,k}$ for the actual elapsed time to that copy. On the sparse entrance event the rate bounds give
 
 $$
 0\le R_{i,k}-P_{i,k}\le\Delta
-=\frac Cn\int_b^\infty K(h)\,dh
+=\frac Cn\int_b^\infty K(h) dh
 \le\frac{2C}{n}\sum_i P_{i,M-s_i},\qquad
-\|\Delta\|_{p\mid\mathcal F_b}\le C_{M,d,p}K/n .
+\lVert\Delta\rVert_{p\mid\mathcal F_b}\le C_{M,d,p}K/n .
 $$
 
 The sum runs over unfinished types. On every entrance state their future threshold arrays are independent across types conditional on the entrance history. Within a type the same array supplies every level.
@@ -49,7 +49,7 @@ There is also a sharp asymptotic for this **ideal clock**. In each inner sum the
 $$
 n\mathbb P(P_{m-s}>t,\ P_{\ell-s}>u)
 \sim
-\frac{e^{b-y}(\ell-m)^{\ell-m}}{(m-s-1)!(\ell-m)!}\,
+\frac{e^{b-y}(\ell-m)^{\ell-m}}{(m-s-1)!(\ell-m)!}
 L^{-s}\left(\frac{\log L}{L}\right)^{\ell-m}.
 $$
 

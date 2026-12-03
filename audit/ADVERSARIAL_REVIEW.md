@@ -28,18 +28,18 @@ finite computation certifies an asymptotic proof.
 | Exact process law | Do independent internal clocks really reproduce the interacting collector? | Yes. An explicit exponential race constructs the chain; memorylessness verifies each conditional transition rate. Null trials are integrated out. |
 | Conditional independence | Are the gamma clocks independent after the entrance state is selected? | Yes, conditional on the full fixed-time history, because fresh drivers are independent of it. They are not claimed independent after conditioning on a future small-error event. |
 | Dense exceptional states | Does the construction exist where the sparse lemma's hypotheses fail? | Yes. The total rate is positive in every unfinished state and finitely many increments remain. The construction is now established before sparsity is used. |
-| Lost clock identity | Could dependence or a jump overshoot invalidate `R_i − G_i`? | No. Internal time is continuous and reaches the fixed terminal threshold exactly. Its lost time is the integral of `1 − q_i` until completion. |
-| Common error | Is replacing an individual error by an integral over all unfinished types justified? | Yes, pathwise. The integrated population is exactly `sum R_i`, bounded by `2 sum G_i` under sparsity. |
-| Clock moments | Is the constant uniform over entrance times and states? | Yes. Conditional gamma additivity gives an explicit gamma-ratio bound; Minkowski gives `C K/n` with no entrance-time dependence. |
+| Lost clock identity | Could dependence or a jump overshoot invalidate $R_i-G_i$? | No. Internal time is continuous and reaches the fixed terminal threshold exactly. Its lost time is the integral of $1-q_i$ until completion. |
+| Common error | Is replacing an individual error by an integral over all unfinished types justified? | Yes, pathwise. The integrated population is exactly $\sum_i R_i$, bounded by $2\sum_i G_i$ under sparsity. |
+| Clock moments | Is the constant uniform over entrance times and states? | Yes. Conditional gamma additivity gives an explicit gamma-ratio bound; Minkowski gives $CK/n$ with no entrance-time dependence. |
 | Bad-event moments | Is a high-probability estimate being mistaken for integrability? | No after the explicit repair: Cauchy–Schwarz combines unconditional coarse moments with an exponential failure probability. |
-| Centering | Are bounded moments claimed for centered or uncentered completion times? | Centered. The vectors are now defined explicitly; uncentered moments are only `O((log n)^q)`. |
+| Centering | Are bounded moments claimed for centered or uncentered completion times? | Centered. The vectors are now defined explicitly; uncentered moments are only $O((\log n)^q)$. |
 | Moment limits | Is an unjustified double-limit or uniform-integrability step hidden? | A simpler proof fixes one entrance time to bound every higher centered moment. Weak convergence is proved separately; truncation then gives all claimed moment limits. |
 | Point-process transfer | Is fixed-entrance tightness sufficiently uniform for the later entrance limit? | The revision computes first moments of compact counts and gives an explicit Laplace error with bounded limiting intensity. |
 | Holding | Does time change merely divide every finite moment by a power of the activation probability? | No. Exact means scale that way; finite variance has an extra term. The statement and proof now distinguish finite identities from asymptotic scaling. |
 
 ## Re-derived clock construction
 
-After fixing the full history at deterministic time `b`, give each
+After fixing the full history at deterministic time $b$, give each
 unfinished type fresh independent rate-one exponential increments. Their
 cumulative sums are internal thresholds. In each current state, advance
 internal times at the exact per-type transition rates. The smallest ratio
@@ -48,34 +48,36 @@ of remaining internal distance to positive rate determines the next jump.
 The memoryless property leaves independent exponential internal residuals
 after every observed jump. Thus the next external jump has the desired
 total rate and type probabilities. A rate can temporarily be zero; this
-does not create a problem because the total rate is `F_n(K) > 0` until
-completion. Exactly `sum r_i` increments remain. The construction therefore
+does not create a problem because the total rate is $F_n(K)>0$ until
+completion. Exactly $\sum_i r_i$ increments remain. The construction therefore
 works on dense states too, without invoking the sparse lower-rate bound.
 
-For each type, its terminal internal threshold is `G_i ~ Gamma(r_i,1)`.
-The actual residual time `R_i` is dependent on the other types. In a sparse
+For each type, its terminal internal threshold is $G_i\sim\mathrm{Gamma}(r_i,1)$.
+The actual residual time $R_i$ is dependent on the other types. In a sparse
 state, the rate remains between one half and one, and
 
-```text
-R_i − G_i = ∫[b,b+R_i] (1 − q_i(h)) dh
-0 ≤ R_i − G_i ≤ Δ = (C/n) ∫[b,∞) K(h) dh
-                    = (C/n) Σ R_i ≤ (2C/n) Σ G_i.
-```
+$$
+R_i-G_i=\int_b^{b+R_i}(1-q_i(h)) dh,
+$$
 
-For `s = sum r_i > 0`, conditional independence gives
+$$
+0\le R_i-G_i\le\Delta=\frac Cn\int_b^\infty K(h) dh=\frac Cn\sum_i R_i\le\frac{2C}{n}\sum_i G_i.
+$$
 
-```text
-E[Δ^p | F_b] ≤ (2C/n)^p Γ(s+p)/Γ(s).
-```
+For $s=\sum_i r_i>0$, conditional independence gives
 
-The corresponding `L^p` root is at most
-`(2C/n) K ||Gamma(m,1)||_p`, uniformly over starting histories.
+$$
+\mathbb{E}[\Delta^p\mid\mathcal F_b]\le(2C/n)^p \frac{\Gamma(s+p)}{\Gamma(s)}.
+$$
+
+The corresponding $L^p$ root is at most
+$(2C/n)K\lVert\mathrm{Gamma}(m,1)\rVert_p$, uniformly over starting histories.
 The construction uses the symmetric tie rule; invariance of the histogram
 law supplies the unlabelled conclusions for other allowed tie rules.
 
 The standard random-time-change construction was cross-checked against
 the primary account by Anderson and Kurtz,
-[Continuous time Markov chain models for chemical reaction networks, §2](https://people.math.wisc.edu/~dfanderson/papers/SURVEY_AndKurtz.pdf).
+[Continuous time Markov chain models for chemical reaction networks, §2](https://doi.org/10.1007/978-1-4419-6766-4_1).
 The manuscript now includes its own finite-state argument rather than
 relying on a representation name alone. The integrated error estimate is
 then proved directly for this collector.
@@ -84,12 +86,12 @@ then proved directly for this collector.
 
 At fixed entrance time, the conditional gamma upper tail holds for every
 shape configuration. Negative extremes on a bad shape configuration are
-bounded by `B_n − b = O(log n)`. Its exceptional probability is exponentially
+bounded by $B_n-b=O(\log n)$. Its exceptional probability is exponentially
 small. Explicitly, the bad contribution to each gamma absolute moment is
-bounded by `[(B_n − b)^p + C] P(bad)`.
+bounded by $[(B_n-b)^p+C]\mathbb{P}(\mathrm{bad})$.
 
 For the actual-to-ideal discrepancy, Cauchy–Schwarz gives
-`O_b((log n)^p exp(−a_b n/2))` on the bad entrance event. This does not
+$O_b((\log n)^p\exp(-a_b n/2))$ on the bad entrance event. This does not
 assume that the event is independent of completion time.
 
 The revised passage to moments has two separate steps:
@@ -97,33 +99,33 @@ The revised passage to moments has two separate steps:
 1. Prove centered joint weak convergence by taking the population limit at
    fixed entrance time, and then the entrance-time limit.
 2. Fix one sufficiently large entrance time once and for all. The centered
-   gamma moments and the `L^q` error imply bounded higher centered actual
+   gamma moments and the $L^q$ error imply bounded higher centered actual
    moments. For any desired power or polynomial degree, choose a strictly
-   larger `q`. The tail inequality `E[|X|^p; |X| > R] ≤ R^(p−q) E|X|^q`
+   larger $q$. The tail inequality $\mathbb{E}[\lvert X\rvert^p\mathbf{1}_{\lbrace\lvert X\rvert>R\rbrace}]\le R^{p-q}\mathbb{E}\lvert X\rvert^q$
    gives uniform integrability and hence moment convergence.
 
 For point processes, a direct gamma calculation supplies the limiting
 expectation of the ideal count on an enlarged compact interval. This avoids
 inferring a count moment from vague convergence. The explicit Laplace error
-is bounded by `C δ_b/ε + λ_b M_I ω_φ(ε)`, with bounded `λ_b`.
-The limits are taken in the order `n`, then `b`, then `ε ↓ 0`.
+is bounded by $C\delta_b/\varepsilon+\lambda_b M_I\omega_\varphi(\varepsilon)$, with bounded $\lambda_b$.
+The limits are taken in the order $n$, then $b$, then $\varepsilon\downarrow0$.
 
 ## Negative controls
 
-- **Sparsity is necessary for the fast clock bound.** With `n=4`, batch
-  size two and loads `(1,0,0,0)`, the first type's initial rate is zero.
-  An early enough terminal internal threshold gives `R_1 > 2 G_1`.
-  This satisfies `n ≥ 2d` but violates sparsity. The test checks that the
+- **Sparsity is necessary for the fast clock bound.** With $n=4$, batch
+  size two and loads $(1,0,0,0)$, the first type's initial rate is zero.
+  An early enough terminal internal threshold gives $R_1>2G_1$.
+  This satisfies $n\ge2d$ but violates sparsity. The test checks that the
   general construction still finishes and that the stronger bound fails.
 - **Weak convergence is insufficient for moments.** At entrance time zero, set all gamma shapes
-  to zero with probability `1/log n`, and all to `m` otherwise. The limiting
+  to zero with probability $1/\log n$, and all to $m$ otherwise. The limiting
   point process is unchanged, but the exceptional contribution to a centered
-  `p`th absolute moment is `B_n^p/log n`, diverging when `p > 1`.
+  absolute moment of order $p$ is $B_n^p/\log n$, diverging when $p>1$.
   The actual fixed-time concentration estimate excludes this example.
 - **Holding does not simply rescale finite variance.** For a base process
   finishing in one deterministic trial, geometric activation has positive
   variance although the original variance is zero. The correct identity is
-  `Var D^(p) = [Var D + (1−p) E D]/p²`; the extra term is asymptotically
+  $\mathrm{Var}(D^{(p)})=[\mathrm{Var}(D)+(1-p)\mathbb{E}D]/p^2$; the extra term is asymptotically
   negligible only after the theorem's normalization.
 
 ## Other checked steps
