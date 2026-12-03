@@ -1,6 +1,6 @@
 # Mathematical and repository audit
 
-Review date: 2026-11-21.
+The original audit was conducted on 2026-11-21. The [joint copy-level review](#joint-copy-level-review) was completed on 2026-12-02.
 
 The subsequent [adversarial review](ADVERSARIAL_REVIEW.md) audits the new
 replacement proof itself. It records expanded clock construction and
@@ -132,3 +132,34 @@ establish the asymptotic theorem by themselves.
 - Did not submit the manuscript to arXiv. No verified arXiv record for this
   manuscript was located in the reviewed material; the Xu–Tang arXiv record
   cited in the bibliography belongs to their original 2010 preprint.
+
+## Joint copy-level review
+
+On 2026-12-02 two independent proof-review agents checked the extension
+from a single target to several copy levels of one interacting collection,
+starting from main at `6fb568a`. One examined the greedy coupling and trial
+calendar. The other examined mixed clock shapes, joint point measures,
+moments and the ordinary-coupon comparison. Both then reviewed the written
+manuscript. This was an AI-assisted proof review. External peer review
+remains outstanding.
+
+| Issue examined | Resolution in the paper |
+| --- | --- |
+| Capping with a history-dependent tie rule | The original projected path records every sub-cap crossing. The full class-jump kernel gives equality in law of unlabelled trajectories. An explicit replay example in the companion audit shows why a labelled pathwise argument could fail. |
+| Reusing the terminal clock comparison | The internal-time identity holds at every arrival. The sum of *terminal* residual times equals the integral of the unfinished population, bounding every loss by the same random variable. The conditional gamma moment bound uses only the entrance history. |
+| Same-type dependence and random entrance loads | Independent increments give the exact two-threshold sum. Multiplying by the number of types still leaves a vanishing bound at distinct extreme centerings. Initial positive loads lose at least one power of log n. Fixed-time concentration removes the randomness of the leading zero-load intensity. |
+| Upper order statistics and the two limits | The right endpoint is included in the state space. The expected ideal count on an enlarged upper tail has a bounded limit as the fixed cutoff increases. This controls all tests while the common clock error decreases. |
+| Returning to trials | One marked trial sequence and independent clock run through the level-M completion. A maximal moment estimate controls every intermediate trial. Holding uses the corresponding geometric clock. |
+| Mixed moments | Existing centered fixed-level bounds cover ranks. For counts, the terminal gamma sum has an exponential tail on good entrances, ideal counts are sums of conditionally independent indicators within a level, and the maximal trial-clock error controls the exceptional discrete counts. The higher norm moments of the combined vector justify truncation. |
+| Ordinary specialization | Ilienko's Theorems 3 and 6 give the ordinary Gumbel and unthinned point-process limits with exactly the stated factorial shift. Guetz's rank deadlines motivated the question. [Literature comparison](REFERENCES.md) |
+
+The verification script checks 175 two-threshold probabilities by conditioning
+instead on the terminal Poisson count and enumerating placements of the
+arrivals. It checks 4,640 intermediate and terminal arrivals on 960 exact
+rational clock paths and six complete-history comparisons across tie and
+capping conventions. The review found no remaining gap in the fixed-level
+claims. [Research note and open questions](../notes/joint_copy_thresholds.md)
+
+The final checkout passed `make verify`, `make pdf` and `make check`.
+The rebuilt text matches both tracked PDFs. All 15 manuscript pages and
+seven audit pages were rendered and visually inspected.

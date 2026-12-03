@@ -1,6 +1,6 @@
 # Literature review and claim comparison
 
-Checked through 2026-11-21. This review distinguishes the sampling rule,
+Initial review on 2026-11-21, with the joint copy-level comparison updated on 2026-12-02. This review distinguishes the sampling rule,
 retention rule, target multiplicity and conclusion; similar titles do not
 by themselves identify the same problem.
 
@@ -27,6 +27,7 @@ checked again before journal or arXiv submission.
 | Doumas–Spektor (2026), Problem II | Same fixed distinct-batch greedy rule, **one** complete set; refined mean, Gumbel law and variance. | The one-copy law, sharp mean and variance are known; their centering constant equals ours. |
 | Erdős–Rényi (1961) | Ordinary single-draw collection with fixed multiplicity. | The `g=1` limiting distribution is classical. |
 | Ilienko (2019) | Point process of each type's fixed-order arrival in the ordinary collector. | The `g=1` point-process theorem is known, including multiple copies. |
+| Ilienko (online 2026), Theorems 3 and 6 | Independent joint completion limits and a multilevel point-process limit for ordinary uniform single draws. | Both joint distribution statements are prior results for `J=1`. |
 | Schilling–Henze (2021) | Uniform group drawings; counts of types sampled fewer than a fixed number of times have Poisson limits. | Groups are recorded without the greedy keep-one retention rule; this is a related but different process. |
 | Gast (2011) | Fluid approximations to hitting times for collections of identical component chains. | Related methodology; does not provide the interacting greedy completion theorem used here. |
 
@@ -84,6 +85,33 @@ arrival times for all coupon types. The bibliographic record and abstract
 were inspected; this is sufficient to establish overlap with the
 ordinary single-draw special case, not a full audit of that paper's proof.
 
+### Several levels in one ordinary collection
+
+Andrii Ilienko, *Limit theorems in the extended coupon collector’s problem*,
+Modern Stochastics: Theory and Applications 14 (2027), 1–21, published online
+2026-08-11. The ordinary model records each independent uniform draw. Its
+collector indexed by `r` completes when every type has occurred `r+1` times.
+Theorem 3 gives independent Gumbel limits in the countable product topology.
+Theorem 6 gives the associated unthinned discrete point process on all levels.
+Equation (47) centers level `r` by `log n + r log log n` with an optional
+vanishing shift. Taking that shift to be zero, `m=r+1` and `J=1` gives
+exactly our ordinary specialization, including intensity `exp(−x) dx/r!`.
+Theorem 4 concerns a separate thinning construction. [Journal text](https://vmsta.org/journal/VMSTA/article/358/text)
+· [2020 preprint](https://arxiv.org/abs/2002.00650)
+
+For the joint-level revision we checked the modelling assumptions, Theorems
+3 and 6 and the proof's level-dependent normalization in the primary text.
+A search for greedy keep-one or least-collected batch results with joint
+completion times or several copy levels located Xu–Tang and the one-copy
+Doumas–Spektor paper among the closest interacting results. We found no
+matching joint greedy theorem in the sources checked.
+
+Adam Guetz's *Cycles of Luce Permutations Along a Temperature Path* introduces
+second times and conditions on those times and ordered first arrivals to
+obtain a uniform permutation subject to rank deadlines. This motivated
+retaining the intermediate clocks here. The overlap and greedy transfer
+are derived separately in the coupon model. [Paper and source](https://learnedresponselabs.github.io/papers/luce_cycles_temperature_path.html)
+
 ### Group drawings
 
 Judith Schilling and Norbert Henze, *Two Poisson limit theorems for the
@@ -107,13 +135,6 @@ completion distribution.
 
 ## Recent and adjacent work screened
 
-- Andrii Ilienko, *Limit theorems in the extended coupon collector's problem*,
-  online 2026-08-11, journal issue 2027;
-  [primary journal text](https://vmsta.org/journal/VMSTA/article/358/read),
-  [earlier preprint arXiv:2002.00650](https://arxiv.org/abs/2002.00650).
-  Its collector-and-younger-brothers setup uses successive copies of
-  ordinary draws, not greedy choice from a batch. The later journal date
-  does not make its underlying preprint a new 2026 result.
 - Maria Eliza Castro and Rodrigo Marinho, *Cutoff profile for the coupon
   collector with many collections*,
   [arXiv:2610.33199](https://arxiv.org/abs/2610.33199), revised 2026-11-12.

@@ -5,7 +5,7 @@ Christopher D. Long
 A replacement proof of the fixed-parameter completion results for the
 Xu–Tang coupon collector, with moment and point-process refinements.
 At each trial, sample a batch of uniformly distributed coupon types and
-keep one least-collected type. The target is a fixed number of complete sets.
+keep one least-collected type. A single collection is observed at several fixed numbers of complete sets.
 
 - [Canonical paper (PDF)](paper/extremes_and_moments_in_greedy_coupon_collection.pdf)
 - [LaTeX source](paper/extremes_and_moments_in_greedy_coupon_collection.tex)
@@ -14,9 +14,19 @@ keep one least-collected type. The target is a fixed number of complete sets.
   and [further directions](audit/FURTHER_DIRECTIONS.md)
 - [Adversarial review of the replacement proof](audit/ADVERSARIAL_REVIEW.md)
 
-## Joint copy-threshold research handoff
+## Joint copy levels
 
-[Joint limits across fixed copy thresholds](notes/joint_copy_thresholds.md) develops a proposed extension of the existing Gamma-clock comparison, states the simultaneous-coupling and moment tasks, and cites the known ordinary-coupon result. The proposed greedy joint theorem is not yet part of the canonical manuscript.
+In a single greedy collection, the centered point processes of late arrivals at
+any fixed list of copy levels converge to independent Poisson processes. At
+level `m` the intensity is `a_ν exp(−y) dy / (m−1)!`. The last completion at
+each level therefore has a shifted Gumbel limit independent of the other
+levels. The paper proves convergence of all mixed polynomial moments for
+fixed upper ranks and late counts. The joint laws use one independent trial
+calendar, also under the additional holding extension.
+
+The [research note](notes/joint_copy_thresholds.md) gives the same-type overlap
+formula and its asymptotic, and the [proof review](audit/AUDIT.md#joint-copy-level-review)
+records the checks on dependence, ties and moments.
 
 ## Main result
 
@@ -75,7 +85,9 @@ The one-copy greedy result is already covered by
 [Doumas and Spektor (2026)](https://arxiv.org/abs/2607.01463), and classical
 single-draw point-process results by
 [Ilienko (2019)](https://arxiv.org/abs/1904.12954).
-The literature review, checked on 2026-11-21, found no matching prior
+The ordinary-coupon joint point-process and completion-time results appear
+in [Ilienko’s Theorems 6 and 3](https://vmsta.org/journal/VMSTA/article/358/text).
+The literature review, updated for joint limits on 2026-12-02, found no matching prior
 resolution of the arbitrary fixed-copy greedy result. This is a bounded
 search conclusion, not a guarantee of priority. See the
 [claim-by-claim comparison](audit/REFERENCES.md).
@@ -99,7 +111,9 @@ bounds. It also checks explicit amplitude values and one-copy benchmarks.
 These checks supplement the proof; they do not prove an asymptotic theorem.
 The adversarial checks use directly enumerated batch generators to verify
 pathwise clock identities and exact sparse-state mean bounds, including a
-dense-state counterexample to dropping the sparsity assumption.
+dense-state counterexample to dropping the sparsity assumption. They also check
+intermediate arrivals, the same-type overlap by Poisson bridge conditioning,
+and complete level histories under history-dependent ties.
 `make check` rebuilds both PDFs, rejects unresolved references and overfull
 boxes, and compares their extracted text with the committed PDFs.
 
