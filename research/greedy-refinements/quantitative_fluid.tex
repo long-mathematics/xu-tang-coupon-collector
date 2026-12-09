@@ -1,0 +1,721 @@
+\section{A quantitative approximation by the full fluid profile}
+\label{sec:quantitative-fluid}
+
+This section gives a quantitative refinement under the fixed-parameter
+assumptions of the canonical manuscript.  The batch law \(\nu\) is supported
+on \(\{0,\ldots,d\}\), with
+\(\mu=\mathbb E J>0\), the target multiplicity \(m\ge1\) is fixed, and either
+sampling convention is allowed.  Put \(c=m-1\),
+\[
+ f(x)=\frac{1-\mathbb E(1-x)^J}{\mu},
+ \qquad
+ v_j'=-f(v_j)+f(v_{j-1}),\quad
+ v_j(0)=1,\quad v_{-1}=0.
+\]
+Trials are Poissonized at rate \(n/\mu\).  Let \(T_n\) denote the resulting
+completion time and let \(D_{1,n}\) denote the number of discrete trials to
+completion.  The number of types with load at most \(j\) is \(L_j(h)\);
+write \(K(h)=L_c(h)\).  The histogram law is independent of the allowed tie
+rule, so the symmetric rule may be used in the clock constructions.
+All constants below may depend on \(m,d,\nu\), and on a fixed moment order
+or fixed time-window multiplier where specified, but never on \(n\).
+Statements about rates concern all sufficiently large \(n\).
+
+Define
+\[
+ F_n^{\mathrm{fl}}(h)=
+ \begin{cases}
+  0,&h<0,\\
+  \exp\{-n v_c(h)\},&h\ge0.
+ \end{cases}
+\]
+This is a distribution function.  Let \(W_n\) have this distribution;
+in particular, \(W_n\) has an atom of size \(e^{-n}\) at zero.
+
+\begin{theorem}[Quantitative fluid approximation]
+\label{thm:quantitative-fluid}
+Under the assumptions above,
+\begin{align}
+ \sup_{h\in\mathbb R}
+ \left|\mathbb P(T_n\le h)-F_n^{\mathrm{fl}}(h)\right|
+ &\le C n^{-1/3}(1+\log n)^c,
+ \label{eq:quantitative-fluid-poisson}\\
+ \sup_{h\in\mathbb R}
+ \left|\mathbb P(\mu D_{1,n}/n\le h)-F_n^{\mathrm{fl}}(h)\right|
+ &\le C n^{-1/3}(1+\log n)^c.
+ \label{eq:quantitative-fluid-discrete}
+\end{align}
+Consequently,
+\begin{equation}
+ \left|
+  \frac{\mu}{n}\mathbb E D_{1,n}
+  -\int_0^\infty\bigl(1-e^{-n v_c(h)}\bigr)\,dh
+ \right|
+ \le C n^{-1/3}(1+\log n)^{c+1}.
+ \label{eq:quantitative-fluid-mean}
+\end{equation}
+Put \(B_n=\log n+c\log\log n\).  For every fixed integer \(k\ge1\), and
+for either \(Z_n=T_n\) or \(Z_n=\mu D_{1,n}/n\),
+\begin{align}
+ \left|\mathbb E(Z_n-B_n)^k-\mathbb E(W_n-B_n)^k\right|
+ &\le C_k n^{-1/3}(1+\log n)^{c+k},
+ \label{eq:quantitative-fluid-polynomial-moments}\\
+ \left|\mathbb E|Z_n-B_n|^k-\mathbb E|W_n-B_n|^k\right|
+ &\le C_k n^{-1/3}(1+\log n)^{c+k}.
+ \label{eq:quantitative-fluid-absolute-moments}
+\end{align}
+\end{theorem}
+
+The rate is not asserted to be optimal.  In particular, it does not prove
+an \(O(1/n)\) error suggested by finite computations.  The improvement over
+a direct \(n^{-1/4}\) entrance-time argument comes from the decaying
+variance estimate proved next.
+
+\subsection{Finite-size drift and decaying entrance variance}
+
+Let \(F_n(k)\) be the manuscript's rate at which a batch hits a specified
+set of \(k\) types:
+\[
+ F_n(k)=\frac n\mu
+ \begin{cases}
+  1-\displaystyle\sum_{\ell=0}^d\nu_\ell
+       \frac{\binom{n-k}{\ell}}{\binom n\ell},
+       &\text{without replacement},\\[5pt]
+  1-\displaystyle\sum_{\ell=0}^d\nu_\ell(1-k/n)^\ell,
+       &\text{with replacement}.
+ \end{cases}
+\]
+Let \(f_n\) be the continuous piecewise linear interpolation of the values
+\(f_n(k/n)=F_n(k)/n\).  Its slopes are \(F_n(k+1)-F_n(k)\), so they lie in
+\([0,1]\).  There are constants \(C_0\ge1\) and \(C_1\), independent of
+\(n\), such that the manuscript's per-type rates satisfy
+\[
+ 1-C_0K/n\le q_i\le1
+ \quad\text{whenever }K\le n/2,\ n\ge2d,
+\]
+and, on any fixed sufficiently small interval \([0,\delta]\),
+\begin{equation}
+ f_n'(x)\ge1-C_1(x+1/n),\qquad
+ |f_n'(x)-f'(x)|\le C_1/n
+ \label{eq:finite-drift-slopes}
+\end{equation}
+at points where the derivative exists.  In particular,
+\begin{equation}
+ |f_n(x)-f(x)|\le C_1x/n,\qquad 0\le x\le\delta.
+ \label{eq:finite-drift-error}
+\end{equation}
+To check the second bound in \eqref{eq:finite-drift-slopes}, in the
+without-replacement model compare
+\[
+ F_n(k+1)-F_n(k)
+ =\frac1\mu\sum_{\ell=1}^d\nu_\ell\ell
+       \prod_{a=1}^{\ell-1}
+       \left(1-\frac{k}{n-a}\right)
+\]
+with
+\[
+ f'(x)=\frac1\mu\sum_{\ell=1}^d\nu_\ell\ell(1-x)^{\ell-1},
+ \qquad k/n\le x\le(k+1)/n.
+\]
+The finite number of factors differ by \(O(1/n)\) uniformly on the stated
+interval.  In the replacement model the corresponding assertion follows
+from the mean value theorem and boundedness of \(f''\).
+Integrating the slope difference from zero proves
+\eqref{eq:finite-drift-error}.  The sparse lower bound follows either from
+the same products or from the manuscript's rate estimate, allowing one
+extra mesh interval.
+
+We will also use two deterministic bounds.  With \(R(x)=x-f(x)\),
+\[
+ R(x)\ge0,\qquad R'(x)\ge0,\qquad R(x)\le Cx^2
+ \quad(0\le x\le1).
+\]
+Thus
+\[
+ v_j'=-v_j+v_{j-1}+R(v_j)-R(v_{j-1})
+       \ge -v_j+v_{j-1}.
+\]
+Positivity of the triangular linear semigroup and the initial values give
+\begin{equation}
+ v_j(h)\ge u_j(h):=e^{-h}\sum_{k=0}^j\frac{h^k}{k!}.
+ \label{eq:fluid-classical-lower}
+\end{equation}
+The deterministic profile asymptotics already established in the
+manuscript, together with continuity on bounded intervals, give
+\begin{equation}
+ v_j(h)\le C_j e^{-h}(1+h)^j,\qquad h\ge0,\quad 0\le j\le c.
+ \label{eq:fluid-profile-upper}
+\end{equation}
+
+\begin{lemma}[Decaying entrance variance]
+\label{lem:decaying-entrance-variance}
+There is a fixed \(b_0<\infty\) such that, for every fixed \(A<\infty\),
+\begin{equation}
+ \mathbb E\max_{0\le j\le c}
+       |L_j(b)/n-v_j(b)|^2
+ \le \frac Cn e^{-b}(1+b)^c,
+ \qquad b_0\le b\le A\log n.
+ \label{eq:decaying-entrance-variance}
+\end{equation}
+The constant may depend on \(A\).
+\end{lemma}
+
+\begin{proof}
+Choose
+\[
+ 0<\delta\le\min\{1/2,1/(2C_0)\}
+\]
+small enough for the preceding interpolation bounds, and then choose a
+fixed \(b_0\) such that \(v_c(b_0)\le\delta/2\).  Set
+\[
+ A_0=\{K(b_0)\le\delta n\}.
+\]
+Fixed-time concentration gives
+\begin{equation}
+ \mathbb P(A_0^c)\le C e^{-an}.
+ \label{eq:initial-sparsity-exception}
+\end{equation}
+For the next part of the proof, use the conditional law given \(A_0\),
+and write its expectation as \(\mathbb E_0\).  This is conditioning on an
+event in \(\mathcal F_{b_0}\), not on future behavior.  The future
+compensated counting processes remain martingales under this law.
+Use shifted time \(t=h-b_0\), and set
+\[
+ X_j(t)=L_j(b_0+t)/n,\qquad
+ \bar v_j(t)=v_j(b_0+t).
+\]
+Both \(X_c\) and \(\bar v_c\) stay in \([0,\delta]\).
+
+First obtain an expectation bound for \(X_c(t)\).  Conditional on the
+full history at \(b_0\), the sparse clock lemma supplies independent
+\(G_i\sim\operatorname{Gamma}(r_i,1)\), \(1\le r_i\le m\), and residual
+completion times satisfying
+\[
+ R_i\le G_i+a_n\sum_kG_k,\qquad a_n=2C_0/n.
+\]
+If there are no unfinished types, the following bounds hold with all
+sums zero.  Otherwise put \(s=\sum_i r_i\) and
+\(H_i=\sum_{k\ne i}G_k\), which is independent of \(G_i\).  Then
+\[
+ R_i\le(1+a_n)G_i+a_n H_i.
+\]
+For \(Q_r(u)=e^{-u}\sum_{k=0}^{r-1}u^k/k!\), \(u\ge0\),
+the integer-gamma tail formula gives
+\[
+ Q_{r_i}\left(\frac{(t-a_nH_i)_+}{1+a_n}\right)
+ \le C(1+t)^c
+      \exp\left\{-\frac{t}{1+a_n}
+                     +\frac{a_nH_i}{1+a_n}\right\}.
+\]
+When \(t<a_nH_i\), the left side is one and the same inequality holds
+after enlarging \(C\).  Conditional on the starting state,
+\[
+ \mathbb E\exp\left(\frac{a_nH_i}{1+a_n}\right)
+ =(1+a_n)^{s-r_i}\le \exp(2C_0m).
+\]
+Here a gamma variable of shape zero means the constant zero.  Since
+\(t\le A\log n\), the factor
+\(\exp\{-t/(1+a_n)\}\) is at most \(Ce^{-t}\).
+Summing the unfinished indicators and averaging the starting state yields
+\begin{equation}
+ \mathbb E_0X_c(t)\le C e^{-t}(1+t)^c,
+ \qquad 0\le t\le A\log n.
+ \label{eq:unfinished-expectation-decay}
+\end{equation}
+
+The same coupling gives
+\[
+ \int_0^\infty X_c(t)\,dt
+ =\frac1n\sum_iR_i\le\frac2n\sum_iG_i.
+\]
+Conditional on the state at \(b_0\), the sum is gamma with shape
+\(s\le m\delta n\).  Fix a sufficiently large constant \(L\), and define
+the adapted stopping time
+\[
+ \tau=\inf\left\{t\ge0:\int_0^tX_c(u)\,du\ge L\right\},
+\]
+with the infimum of the empty set equal to infinity.  For example, the
+gamma moment generating function at \(1/2\) gives
+\[
+ \mathbb P\left(\sum_iG_i\ge nL/2\mid\mathcal F_{b_0}\right)
+ \le \exp(-nL/4)\,2^s.
+\]
+Taking \(L>4m\delta\log2\) proves
+\begin{equation}
+ \mathbb P_0(\tau<\infty)\le C e^{-an}.
+ \label{eq:integrated-population-stop}
+\end{equation}
+The probability estimate uses the clock coupling; the stopping time
+itself depends only on the observed process.
+
+Write \(D_j=X_j-\bar v_j\).  Its semimartingale equation is
+\begin{equation}
+ dD_j(t)=
+ \{-a_j(t)D_j(t)+a_{j-1}(t)D_{j-1}(t)+r_j(t)\}\,dt+dM_j(t),
+ \label{eq:entrance-error-equation}
+\end{equation}
+where the term with index \(-1\) is zero,
+\[
+ a_j(t)=
+ \frac{f_n(X_j(t-))-f_n(\bar v_j(t))}
+      {X_j(t-)-\bar v_j(t)}
+\]
+when the denominator is nonzero.  At equality choose any measurable
+one-sided slope of \(f_n\).  These coefficients are predictable and obey
+\begin{equation}
+ 0\le a_j(t)\le1,\qquad
+ a_j(t)\ge1-C_1\{X_c(t-)+\bar v_c(t)+1/n\}.
+ \label{eq:entrance-coefficient-bounds}
+\end{equation}
+The deterministic finite-size remainder is
+\[
+ r_j(t)=
+ -\{f_n(\bar v_j(t))-f(\bar v_j(t))\}
+ +\{f_n(\bar v_{j-1}(t))-f(\bar v_{j-1}(t))\},
+\]
+so
+\begin{equation}
+ |r_j(t)|\le C\bar v_c(t)/n.
+ \label{eq:entrance-drift-remainder}
+\end{equation}
+The martingale \(M_j\) has jumps of size \(1/n\), with predictable
+quadratic variation
+\begin{equation}
+ d\langle M_j\rangle_t
+ =\frac1n\{f_n(X_j(t))-f_n(X_{j-1}(t))\}\,dt
+ \le \frac{X_c(t)}n\,dt.
+ \label{eq:entrance-bracket}
+\end{equation}
+The displayed integrands may equivalently use left limits.
+
+The fixed-time martingale argument at \(b_0\) gives
+\begin{equation}
+ \mathbb E_0 D_j(0)^2\le C/n.
+ \label{eq:entrance-initial-l2}
+\end{equation}
+Indeed, before conditioning, the normalized counting martingales have
+expected quadratic variations \(O(1/n)\) on \([0,b_0]\); Doob's inequality,
+the \(O(1/n)\) drift approximation and fixed-time Gronwall give the
+unconditional \(O(1/n)\) bound.  Dividing by
+\(\mathbb P(A_0)=1-O(e^{-an})\) preserves it.
+
+Define the continuous adapted integrating factors and stopped martingales
+\[
+ A_j(t)=\int_0^ta_j(u)\,du,\qquad
+ N_j(t)=\int_0^{t\wedge\tau}e^{A_j(u)}\,dM_j(u).
+\]
+The stochastic integrands are predictable.  Always \(A_j(t)\le t\).
+On \(\{\tau>t\}\), for \(t\le A\log n\),
+\begin{align*}
+ A_j(t)
+ &\ge t-C_1\left\{
+       L+\int_0^\infty\bar v_c(u)\,du+t/n\right\}\\
+ &\ge t-C_2,
+\end{align*}
+where the deterministic integral is finite by
+\eqref{eq:fluid-profile-upper}.  It\^o isometry under the past-conditioned
+law \(\mathbb P_0\), with no further conditioning, therefore gives
+\begin{align}
+ \mathbb E_0|N_j(t)|^2
+ &\le \frac1n\int_0^te^{2u}\mathbb E_0X_c(u)\,du \notag\\
+ &\le \frac Cn e^t(1+t)^c.
+ \label{eq:weighted-martingale-variance}
+\end{align}
+
+Put
+\[
+ H_j(t)=\left\|D_j(t)\mathbf1_{\{\tau>t\}}\right\|_{L^2(\mathbb P_0)},
+ \qquad H_{-1}=0.
+\]
+Variation of constants in \eqref{eq:entrance-error-equation} is valid
+on \(\{\tau>t\}\).  Use \(e^{-A_j(t)}\le Ce^{-t}\) on that event,
+\(e^{A_j(u)}\le e^u\), and
+\(\mathbf1_{\{\tau>t\}}\le\mathbf1_{\{\tau>u\}}\) for \(u\le t\).
+Minkowski's inequality, \eqref{eq:entrance-initial-l2},
+\eqref{eq:entrance-drift-remainder}, and
+\eqref{eq:weighted-martingale-variance} yield
+\begin{align}
+ H_j(t)\le Ce^{-t}\bigg[
+ &n^{-1/2}
+ +\int_0^te^uH_{j-1}(u)\,du
+ +n^{-1}(1+t)^{c+1} \notag\\
+ &+n^{-1/2}e^{t/2}(1+t)^{c/2}
+ \bigg].
+ \label{eq:entrance-l2-recursion}
+\end{align}
+Induction in \(j\), using
+\[
+ \int_0^te^{u/2}(1+u)^{c/2}\,du
+ \le2e^{t/2}(1+t)^{c/2},
+\]
+proves
+\[
+ H_j(t)\le C_j n^{-1/2}e^{-t/2}(1+t)^{c/2}.
+\]
+The deterministic remainder in \eqref{eq:entrance-l2-recursion} is absorbed
+in this bound because
+\(e^{-t/2}(1+t)^{c/2+1}\) is bounded on \([0,\infty)\).
+
+Finally, \(|D_j|\le1\).  Add the contributions of
+\(\{\tau\le t\}\) and \(A_0^c\), using
+\eqref{eq:integrated-population-stop} and
+\eqref{eq:initial-sparsity-exception}.  On the range \(b\le A\log n\)
+their exponentially small probabilities are absorbed in
+\(n^{-1}e^{-b}(1+b)^c\).  Replacing shifted time \(t\) by \(b-b_0\)
+and summing the finitely many coordinate bounds proves
+\eqref{eq:decaying-entrance-variance}.
+\end{proof}
+
+\subsection{Uniform comparison of completion distribution functions}
+
+\begin{proof}[Proof of \eqref{eq:quantitative-fluid-poisson}]
+Take \(b=(\log n)/3\), which is at least \(b_0\) for all sufficiently large
+\(n\).  We retain \(b\) symbolically in the estimates.
+The event \(A_0\) from the previous proof belongs to \(\mathcal F_b\);
+on \(A_0\) the state at \(b\) is sparse.  Its complement has probability
+\(O(e^{-an})\).
+
+Condition on \(\mathcal F_b\) and, on a sparse state, restart the gamma
+clock construction.  If \(K=K(b)>0\), the actual residual completion times
+and independent gamma variables satisfy
+\[
+ G_i\le R_i\le G_i+\Delta,\qquad
+ \Delta\le\frac{2C_0}{n}\sum_iG_i.
+\]
+Write \(s=\sum_i r_i\le mK\), and set \(\ell_n=3\log n\).  The gamma
+moment generating function gives
+\[
+ \mathbb P\left\{\sum_iG_i>2s+2\ell_n\mid\mathcal F_b\right\}
+ \le e^{-\ell_n}=n^{-3}.
+\]
+Thus, outside this exceptional event,
+\begin{equation}
+ \Delta\le\delta_K:=\frac{4C_0}{n}(s+\ell_n).
+ \label{eq:conditional-clock-shift}
+\end{equation}
+
+For every integer shape \(r\ge1\), its rate-one gamma density
+\(\varphi_r(t)=e^{-t}t^{r-1}/(r-1)!\) satisfies
+\(\varphi_r(t)\le Q_r(t)\).  The maximum of the independent \(G_i\)
+therefore has density bounded by one:
+\begin{align}
+ \sum_i\varphi_{r_i}(t)\prod_{k\ne i}(1-Q_{r_k}(t))
+ &\le \sum_iQ_{r_i}(t)\prod_{k\ne i}(1-Q_{r_k}(t)) \notag\\
+ &=\mathbb P(\text{exactly one gamma clock exceeds }t)\le1.
+ \label{eq:gamma-maximum-density}
+\end{align}
+Combining this with \eqref{eq:conditional-clock-shift} bounds the
+conditional difference between the actual and ideal completion CDFs by
+\(\delta_K+n^{-3}\), uniformly for \(h\ge b\).  No independence between
+\(\Delta\) and the gamma maximum is used.  When \(K=0\), actual completion
+has already occurred; for \(h\ge b\), both relevant CDFs are one, so this
+state contributes zero error.
+
+The population estimate \eqref{eq:unfinished-expectation-decay}, after
+restoring the fixed time shift, gives
+\[
+ \mathbb E[K(b)\mathbf1_{A_0}]/n
+ \le Ce^{-b}(1+b)^c.
+\]
+Consequently the averaged clock error, including \(A_0^c\), is at most
+\begin{equation}
+ C\left\{e^{-b}(1+b)^c+\frac{\log n}{n}\right\}+n^{-3}+Ce^{-an}.
+ \label{eq:averaged-clock-cdf-error}
+\end{equation}
+
+Next compare the ideal gamma product with its Poisson exponential.
+Put \(X_j=L_j(b)/n\), \(t=h-b\ge0\), and \(Q_0(t)=0\).
+Summation by parts gives the exact ideal intensity
+\begin{align}
+ \Lambda_X(t)
+ &=\sum_{j=0}^c\{L_j(b)-L_{j-1}(b)\}Q_{m-j}(t) \notag\\
+ &=n e^{-t}\sum_{j=0}^cX_j\frac{t^{c-j}}{(c-j)!}.
+ \label{eq:ideal-fluid-intensity}
+\end{align}
+Let \(\Lambda_v(t)\) be the same expression with \(X_j\) replaced by
+\(v_j(b)\).
+
+For a given state with \(N_m=L_0(b)\ge1\), write
+\(q_i=Q_{r_i}(t)\), \(q=Q_m(t)\), and
+\(\Lambda=\sum_iq_i\).  Then \(q_i\le q\) and \(\Lambda\ge N_mq\).
+If \(q\le1/2\), the logarithm expansion gives
+\begin{align*}
+ 0\le e^{-\Lambda}-\prod_i(1-q_i)
+ &\le 2e^{-\Lambda}\sum_iq_i^2\\
+ &\le 2e^{-\Lambda}q\Lambda
+ \le \frac{2e^{-\Lambda}\Lambda^2}{N_m}
+ \le C/N_m.
+\end{align*}
+If \(q>1/2\), the difference is at most
+\(e^{-\Lambda}\le e^{-N_m/2}\le C/N_m\).
+By \eqref{eq:fluid-classical-lower} and
+\eqref{eq:decaying-entrance-variance},
+\begin{equation}
+ \mathbb P\{L_0(b)<nv_0(b)/2\}
+ \le \frac{4\mathbb E|L_0(b)/n-v_0(b)|^2}{v_0(b)^2}
+ \le C\frac{e^b}{n}(1+b)^c.
+ \label{eq:many-maximal-shape-clocks}
+\end{equation}
+On the complementary event, \(N_m\ge ne^{-b}/2\).
+Bounding the error by one on the exceptional event proves that the
+averaged product-to-Poisson error is at most
+\begin{equation}
+ C\frac{e^b}{n}(1+b)^c,
+ \label{eq:uniform-product-poisson-error}
+\end{equation}
+uniformly for all \(t\ge0\).
+
+All coefficients in \eqref{eq:ideal-fluid-intensity} are nonnegative.
+Moreover \(v_j(b)\ge e^{-b}\).  Therefore
+\[
+ \frac{|\Lambda_X(t)-\Lambda_v(t)|}{\Lambda_v(t)}
+ \le\max_{0\le j\le c}\frac{|X_j-v_j(b)|}{v_j(b)}
+ \le e^b\max_{0\le j\le c}|X_j-v_j(b)|.
+\]
+The elementary inequality
+\[
+ |e^{-s}-e^{-u}|\le2|s-u|/u,\qquad s\ge0,\quad u>0,
+\]
+follows by treating \(|s-u|>u/2\) separately and using the mean value
+theorem otherwise.  The entrance variance bound consequently gives
+\begin{equation}
+ \mathbb E|e^{-\Lambda_X(t)}-e^{-\Lambda_v(t)}|
+ \le C\sqrt{\frac{e^b}{n}}(1+b)^{c/2},
+ \label{eq:random-deterministic-intensity-error}
+\end{equation}
+uniformly in \(t\ge0\).
+
+It remains to compare linear and nonlinear deterministic evolution.
+Let \(w^b(h)\), \(h\ge b\), solve
+\[
+ (w_j^b)'=-w_j^b+w_{j-1}^b,\qquad w_j^b(b)=v_j(b).
+\]
+Then
+\[
+ \Lambda_v(h-b)=n w_c^b(h).
+\]
+Because \(R\) is increasing, each nonlinear forcing term
+\(R(v_j)-R(v_{j-1})\) is nonnegative.  Hence
+\(v_c(h)\ge w_c^b(h)\), and Duhamel's formula together with
+\eqref{eq:fluid-profile-upper} gives
+\begin{equation}
+ 0\le v_c(h)-w_c^b(h)
+ \le Ce^{-h}\sum_{j=0}^c
+      \int_b^h e^{-s}(1+s)^{2j}(h-s)^{c-j}\,ds.
+ \label{eq:nonlinear-duhamel-error}
+\end{equation}
+The positive linear semigroup and
+\eqref{eq:fluid-classical-lower} imply
+\[
+ w_c^b(h)\ge u_c(h)
+ =e^{-h}\sum_{k=0}^c\frac{h^k}{k!}
+ \ge C_c^{-1}e^{-h}(1+h)^c.
+\]
+For each summand in \eqref{eq:nonlinear-duhamel-error},
+\begin{align*}
+ \frac1{(1+h)^c}
+ \int_b^h e^{-s}(1+s)^{2j}(h-s)^{c-j}\,ds
+ &\le \frac1{(1+h)^j}
+       \int_b^\infty e^{-s}(1+s)^{2j}\,ds\\
+ &\le Ce^{-b}\frac{(1+b)^{2j}}{(1+h)^j}\\
+ &\le Ce^{-b}(1+b)^j.
+\end{align*}
+It follows that
+\begin{equation}
+ 0\le\frac{v_c(h)-w_c^b(h)}{w_c^b(h)}
+ \le Ce^{-b}(1+b)^c,\qquad h\ge b.
+ \label{eq:uniform-nonlinear-relative-error}
+\end{equation}
+Using \(xe^{-x}\le1/e\), this bounds the corresponding exponential CDF
+difference by \(Ce^{-b}(1+b)^c\), uniformly for \(h\ge b\).
+
+For \(0\le h<b\), completion by \(h\) implies \(L_0(b)=0\), whose
+probability is bounded by \eqref{eq:many-maximal-shape-clocks}.  Meanwhile,
+monotonicity and \eqref{eq:fluid-classical-lower} give
+\[
+ F_n^{\mathrm{fl}}(h)\le\exp(-ne^{-b}).
+\]
+For \(h<0\) both CDFs vanish.
+
+Combining the estimates proves the more informative bound
+\begin{align}
+ \sup_h|\mathbb P(T_n\le h)-F_n^{\mathrm{fl}}(h)|
+ \le{}& C\bigg\{e^{-b}(1+b)^c
+ +\sqrt{\frac{e^b}{n}}(1+b)^{c/2}\notag\\
+ &\qquad+\frac{e^b}{n}(1+b)^c+\frac{\log n}{n}\bigg\}
+ +n^{-3}+Ce^{-an}+e^{-ne^{-b}}.
+ \label{eq:fluid-cdf-balanced-bound}
+\end{align}
+At \(b=(\log n)/3\), every term is
+\(O(n^{-1/3}(1+\log n)^c)\).  This proves
+\eqref{eq:quantitative-fluid-poisson}.
+\end{proof}
+
+\subsection{De-Poissonization and quantitative moment consequences}
+
+\begin{proof}[Proof of \eqref{eq:quantitative-fluid-discrete}]
+Take the discrete trial sequence independently of rate-one exponential
+variables \(U_1,U_2,\ldots\).  Then
+\[
+ T_n=\frac\mu n\sum_{k=1}^{D_{1,n}}U_k.
+\]
+For any prescribed \(M>0\), the coarse phase bound in the manuscript
+provides \(N_n\le C_Mn\log n\) such that
+\[
+ \mathbb P(D_{1,n}>N_n)\le C_M n^{-M}.
+\]
+The exponential martingale for the centered sums of \(U_k\), stopped at
+the first crossing, gives
+\[
+ \mathbb P\left(
+   \max_{k\le N_n}\left|\sum_{\ell=1}^k(U_\ell-1)\right|>x
+ \right)
+ \le2\exp\left\{-\frac{x^2}{2(N_n+x)}\right\}.
+\]
+This follows from the usual exponential moment bound
+\(\log\mathbb E e^{\theta(U_1-1)}
+\le\theta^2/[2(1-|\theta|)]\), \(|\theta|<1\).
+Taking \(x=C_M\sqrt n\log n\) yields
+\begin{equation}
+ \mathbb P\left(
+ \left|T_n-\mu D_{1,n}/n\right|
+ >C_M\frac{\log n}{\sqrt n}
+ \right)\le C_Mn^{-M}.
+ \label{eq:quantitative-depoissonization}
+\end{equation}
+
+For \(h>0\), the fluid CDF has derivative
+\[
+ \frac{d}{dh}F_n^{\mathrm{fl}}(h)
+ =n\{f(v_c(h))-f(v_{c-1}(h))\}e^{-nv_c(h)}
+ \le nv_c(h)e^{-nv_c(h)}\le1/e.
+\]
+The only jump of the extension to \(\mathbb R\) is the atom \(e^{-n}\)
+at zero.  Thus its oscillation across an interval of length \(\eta\)
+is at most \(\eta/e+e^{-n}\).
+The usual CDF sandwich applied to
+\eqref{eq:quantitative-depoissonization} and
+\eqref{eq:quantitative-fluid-poisson} adds only
+\(O((\log n)/\sqrt n)+O(n^{-M})+e^{-n}\).
+These errors are smaller than the right side of
+\eqref{eq:quantitative-fluid-discrete}.
+\end{proof}
+
+\begin{proof}[Proof of the moment assertions]
+Write \(\alpha=\mathbb P(J>0)/\mu>0\).  The coarse phase domination
+gives constants \(C,a>0\) such that
+\begin{equation}
+ \mathbb P(Z_n>h)\le Cn e^{-ah},\qquad h\ge0,
+ \label{eq:quantitative-actual-tail}
+\end{equation}
+for both \(Z_n=T_n\) and \(Z_n=\mu D_{1,n}/n\); one can take
+\(a=\alpha/m\) after allowing a harmless multiplicative constant
+for integer rounding in discrete time.  The fluid tail satisfies
+\begin{equation}
+ \mathbb P(W_n>h)=1-e^{-nv_c(h)}
+ \le nv_c(h)\le Cn e^{-h}(1+h)^c.
+ \label{eq:quantitative-fluid-tail}
+\end{equation}
+
+Fix an integer \(k\ge1\), and let
+\(\phi(h)=(h-B_n)^k\) or \(\phi(h)=|h-B_n|^k\).
+For a nonnegative random variable \(Y\) with the required moments,
+\[
+ \mathbb E\phi(Y)
+ =\phi(0)+\int_0^\infty \phi'(h)\mathbb P(Y>h)\,dh,
+\]
+with the derivative interpreted almost everywhere.  The constant term
+is the same for \(Z_n\) and \(W_n\), including the possible fluid atom at
+zero.  Choose \(H=A_k\log n\), with \(A_k\) sufficiently large.
+On \([0,H]\), the uniform CDF bounds and
+\(|\phi'(h)|\le k|h-B_n|^{k-1}\) give an error at most
+\[
+ C_k H^k n^{-1/3}(1+\log n)^c
+ \le C_k n^{-1/3}(1+\log n)^{c+k}.
+\]
+For \(h>H\), use
+\eqref{eq:quantitative-actual-tail} and
+\eqref{eq:quantitative-fluid-tail}.  Increasing \(A_k\) makes the resulting
+tail integrals \(O(n^{-2})\), which are absorbed in the displayed bound.
+This proves \eqref{eq:quantitative-fluid-polynomial-moments} and
+\eqref{eq:quantitative-fluid-absolute-moments}.
+
+Finally,
+\[
+ \mathbb E W_n=\int_0^\infty(1-e^{-nv_c(h)})\,dh.
+\]
+Independent Poissonization gives the exact identity
+\(\mathbb E T_n=(\mu/n)\mathbb E D_{1,n}\), with finiteness supplied by
+the coarse phase bound.  The case \(k=1\) proves
+\eqref{eq:quantitative-fluid-mean}.  In particular the fluid variance
+\[
+ 2\int_0^\infty h(1-e^{-nv_c(h)})\,dh
+ -\left\{\int_0^\infty(1-e^{-nv_c(h)})\,dh\right\}^2
+\]
+approximates the variance of either scaled completion time with error
+\(O(n^{-1/3}(1+\log n)^{c+2})\).  This follows from the first two moment
+bounds and the coarse \(O(\log n)\) mean bounds; no moment convergence is
+inferred from the CDF estimate alone.
+\end{proof}
+
+\begin{remark}[Fixed upper order statistics]
+The same method applies to every fixed \(r\ge1\).  If
+\(T_{r,n}^{\downarrow}\) is the \(r\)th latest Poissonized completion,
+then
+\[
+ \sup_{h\ge0}
+ \left|
+ \mathbb P(T_{r,n}^{\downarrow}\le h)
+ -e^{-nv_c(h)}
+       \sum_{k=0}^{r-1}\frac{(nv_c(h))^k}{k!}
+ \right|
+ \le C_r n^{-1/3}(1+\log n)^c.
+\]
+The scaled discrete order statistic has the same bound.
+Here are the additional details.  On the event in
+\eqref{eq:many-maximal-shape-clocks} there are at least \(r\) unfinished
+types for all sufficiently large \(n\).  The \(r\)th largest independent
+gamma clock has density at most \(r\), because
+\[
+ \sum_i\varphi_{r_i}(t)
+       \mathbb P(N_{-i}(t)=r-1)
+ \le
+ \sum_i Q_{r_i}(t)
+       \mathbb P(N_{-i}(t)=r-1)
+ =r\,\mathbb P(N(t)=r)\le r,
+\]
+where \(N(t)\) counts gamma clocks exceeding \(t\).
+Thus the common shift comparison remains valid.
+Conditional on the state, \(N(t)\) is a sum of independent Bernoulli
+variables.  When its mean \(\Lambda\le M_r\log n\), elementary
+Bernoulli-to-Poisson coupling bounds its total variation error by
+\(\sum_iq_i^2\le\Lambda^2/N_m\).
+When \(\Lambda>M_r\log n\), exponential Markov bounds give
+\[
+ \mathbb P(N(t)<r),\
+ \mathbb P(\operatorname{Poisson}(\Lambda)<r)
+ \le\exp\{r-1-(1-e^{-1})\Lambda\}.
+ \]
+Choose \(M_r\) large.  The added error
+\(O(e^b(\log n)^2/n)\) at \(b=(\log n)/3\) is smaller than the claimed
+rate.  Relative changes of the intensity are controlled as before,
+since the function
+\(e^{-\Lambda}\sum_{k=0}^{r-1}\Lambda^k/k!\) has derivative
+\(-e^{-\Lambda}\Lambda^{r-1}/(r-1)!\), and its derivative with respect
+to \(\log\Lambda\) is bounded for fixed \(r\).
+For \(h<b\), the event that fewer than \(r\) completions remain forces
+\(L_0(b)<r\), which is included in the exceptional entrance event for
+large \(n\).  De-Poissonization uses the same maximum trial-clock
+deviation through the last completion.
+\end{remark}
+
+\begin{remark}[Scope of the quantitative conclusion]
+The proof uses boundedness of the batch law in the finite-size slope
+comparison and in \(R(x)=O(x^2)\).  It does not by itself give this rate
+for unbounded batch laws, growing \(m\), or growing \(d\).
+Optimizing \eqref{eq:fluid-cdf-balanced-bound} with
+\(b=(\log n)/3+(c/3)\log\log n\) improves the logarithmic factor to
+\((\log n)^{2c/3}\), without changing the argument.  The simpler form in
+Theorem~\ref{thm:quantitative-fluid} is sufficient for the stated
+refinement and its mean and moment consequences.
+\end{remark}

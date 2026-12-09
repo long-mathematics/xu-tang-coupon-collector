@@ -1,0 +1,64 @@
+{
+  "repository": "https://github.com/long-mathematics/xu-tang-coupon-collector",
+  "reviewed_commit": "6b10bec5c3d58361ebeb92b90d56f85ea1b6a07c",
+  "sampling": "uniform distinct subsets (without replacement)",
+  "normalized_mean": "g * E[D] / n = E[T]",
+  "variance_note": "Var(T) = Var(g*D/n) + (g/n)*E[T]",
+  "method": "Finite-state recursion evaluated in double precision; fluid ODE integrated in rescaled coordinates. Not Monte Carlo or rational arithmetic for these large cases.",
+  "large_cases": [
+    {
+      "g": 2,
+      "m": 2,
+      "n": 1000,
+      "recursion_mean": 10.880921080487,
+      "gumbel_mean": 10.110762858359681,
+      "fluid_mean": 10.8842551372948,
+      "poissonized_variance": 1.8871281556019,
+      "scaled_discrete_variance": 1.8653663134409,
+      "fluid_variance": 1.8785522693210623
+    },
+    {
+      "g": 2,
+      "m": 2,
+      "n": 30000,
+      "recursion_mean": 14.502876064403,
+      "gumbel_mean": 13.912328214167987,
+      "fluid_mean": 14.503051837505136,
+      "poissonized_variance": 1.8301680039861,
+      "scaled_discrete_variance": 1.8292011455818,
+      "fluid_variance": 1.8297556029034183
+    },
+    {
+      "g": 2,
+      "m": 3,
+      "n": 2000,
+      "recursion_mean": 14.034852815883,
+      "gumbel_mean": 12.234652094282184,
+      "fluid_mean": 14.037095011587471,
+      "poissonized_variance": 2.0381652483998,
+      "scaled_discrete_variance": 2.0241303955839,
+      "fluid_variance": 2.0317722294887233
+    },
+    {
+      "g": 3,
+      "m": 2,
+      "n": 30000,
+      "recursion_mean": 15.773614109076,
+      "gumbel_mean": 14.675386860059206,
+      "fluid_mean": 15.773948677765732,
+      "poissonized_variance": 1.7551283986583,
+      "scaled_discrete_variance": 1.7535510372474,
+      "fluid_variance": 1.7541788923317654
+    }
+  ],
+  "verification": {
+    "repo_make_verify": "passed",
+    "small_solver_comparisons_to_rational_recursion": 102,
+    "new_mean_bound_rational_cases": 2054
+  },
+  "beta1_over_a": {
+    "g1": 1.0,
+    "g2_decimal": "4.15488236412768480727799753864709910456601157",
+    "g3_ode": 15.17998065462
+  }
+}

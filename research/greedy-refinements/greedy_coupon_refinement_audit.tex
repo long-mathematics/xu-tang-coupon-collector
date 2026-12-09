@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Refinement Audit for Greedy Coupon Collection},pdfauthor={Mathematical review prepared for Christopher D. Long}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\dd}{\,\mathrm d}
+\title{Refinement Audit for Greedy Coupon Collection}
+\author{A mathematical review prepared for Christopher D. Long}
+\date{November 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We review \emph{Extremes and Moments in Greedy Coupon Collection} at repository
+commit \texttt{6b10bec5c3d58361ebeb92b90d56f85ea1b6a07c}.
+No substantive gap was identified in its stated fixed-parameter theorem.
+This note supplies additional arguments for a quantitative approximation by
+the full fluid unfinished mass, with error $n^{-1/3}$ times a fixed power of
+$\log n$; inverse-logarithmic mean and variance corrections; an exact
+golden-ratio/digamma expression for the two-choice second-layer constant;
+a finite-state mean certificate that needs no sparsity assumption; and the
+sharp $\mathbb E[J\log J]$ extension for sampling with replacement.
+An exact one-copy example rules out a universal $O(1/n)$ fluid mean error
+under distinct sampling. New proofs in this note are analytically checked
+research arguments, not a claim of peer review or formal verification.
+\end{abstract}
+
+\section{Scope, notation, and audit findings}
+
+The baseline is the source manuscript in
+\href{https://github.com/long-mathematics/xu-tang-coupon-collector/tree/6b10bec5c3d58361ebeb92b90d56f85ea1b6a07c}{\texttt{long-mathematics/xu-tang-coupon-collector}}.
+There are $n$ uniformly sampled types, the fixed target is $m\ge1$ copies,
+and each trial offers a batch of size $J$ with law $\nu$. The collector keeps
+one least-loaded offered type. Empty batches are allowed. Initially all loads
+are zero unless a starting state is specified. Write
+\[
+ \mu=\mathbb EJ>0,\qquad c=m-1,\qquad
+ f(x)=\frac{1-\mathbb E(1-x)^J}{\mu},\qquad R(x)=x-f(x).
+\]
+Unless explicitly extended, $\nu$ has fixed bounded support and either sampling
+convention is allowed. With distinct sampling, $n$ is at least the maximum
+batch size. The fluid profile is
+\[
+ v_{-1}=0,\qquad v_j'=-f(v_j)+f(v_{j-1}),\qquad v_j(0)=1,
+ \qquad 0\le j\le c.
+\]
+Let $D_n$ be the discrete number of trials and let $T_n$ be the completion
+time after Poissonizing trials at rate $n/\mu$. Thus
+\[
+ \mathbb ET_n=\frac\mu n\mathbb ED_n,\qquad
+ \Var(T_n)=\Var(\mu D_n/n)+\frac\mu n\mathbb ET_n.
+\]
+This distinction matters when comparing finite variances.
+Set
+\[
+ a=a_\nu=\exp\left\{\int_0^1\left(\frac1{f(x)}-\frac1x\right)\dd x\right\},
+ \quad \lambda=\frac a{c!},\quad B_n=\log n+c\log\log n.
+\]
+For $J\equiv g$, $a=\exp\{-\gamma-\psi(1/g)-\log g\}$.
+
+The baseline theorem asserts a Poisson limit for late completions, joint
+limits for the last fixed number of completions, and convergence of every
+fixed absolute and mixed polynomial moment. The audit checked the full
+internal-clock construction, including nonsparse entrance states; the
+conditioning of independent gamma thresholds; the integrated lost-clock
+estimate; mixed-gamma extreme values; centered moment bounds; compact
+point-count control; de-Poissonization; and independent holding. No
+substantive gap was found under the stated assumptions.
+
+The repository's \texttt{make verify} passed. Its recorded checks include
+1,840 histogram/model transition cases, 386 rate and clock cases, 74 exact
+mean/variance comparisons, 960 exact clock paths, and 12 sparse-state mean
+comparisons. Additional calculations accompanying this note compare an
+independently implemented floating-point dynamic program with the rational
+recursion in 102 cases, and check the new global mean certificate in exact
+rational arithmetic. Finite tests supplement the written proofs.
+
+\section{Reproduced numerical evidence}
+
+For distinct sampling, the following values reproduce the proposed fluid
+refinement. The dynamic program evaluates the exact finite-state recursion
+in floating point; it is not a simulation. The fluid means are
+\[
+ I_n=\int_0^\infty\left(1-e^{-nv_c(h)}\right)\dd h.
+\]
+The ODE is solved in the rescaled variables $e^h v_j(h)$ so that very small
+unfinished fractions do not fall below an absolute solver tolerance.
+
+\begin{center}
+\begin{tabular}{rrr rrr}
+\toprule
+$g$ & $m$ & $n$ & Finite recursion & $B_n+\log\lambda+\gamma$ & Fluid $I_n$\\
+\midrule
+2&2&1,000 &10.88092108&10.11076286&10.88425514\\
+2&2&30,000&14.50287606&13.91232821&14.50305184\\
+2&3&2,000 &14.03485282&12.23465209&14.03709501\\
+3&2&30,000&15.77361411&14.67538686&15.77394868\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All entries are on the normalized mean scale $\mu\mathbb ED_n/n$.
+For $g=m=2$, $n=30,000$, the Poissonized variance is
+$1.830168003986$, the fluid variance is $1.829755602903$, and the limiting
+value is $\pi^2/6=1.644934066848$. The scaled discrete variance is instead
+$1.829201145582$. The full fluid curve gives an excellent approximation
+in these examples. These measurements alone do not establish an $O(1/n)$
+error, and a later section gives an exact counterexample to that general rate.
+
+\input{quantitative_fluid.tex}
+
+\section{Polynomial fluid tails and further asymptotic terms}
+
+\begin{proposition}[Full polynomial tail]
+For each fixed layer $j$ under a bounded batch law, there is a polynomial
+\[
+ P_j(h)=\sum_{k=0}^j\beta_k\frac{h^{j-k}}{(j-k)!},\qquad \beta_0=a,
+\]
+such that $P_j'=P_{j-1}$ for $j\ge1$, and
+\[
+ v_j(h)=e^{-h}P_j(h)+O\bigl(e^{-2h}(1+h)^{2j}\bigr).
+\]
+The constants $\beta_k$ are defined by this common normalization; the first
+two are independent of how many higher layers are retained.
+\end{proposition}
+\begin{proof}
+The baseline profile estimate gives $v_j(h)=O(e^{-h}(1+h)^j)$.
+Put $u_j=e^h v_j$ and
+\[
+ N_j(h)=e^h\{R(v_j(h))-R(v_{j-1}(h))\},
+\]
+with $R(v_{-1})=0$. Then $u_0'=N_0$ and $u_j'=u_{j-1}+N_j$ for
+$j\ge1$, while $N_j=O(e^{-h}(1+h)^{2j})$.
+The scalar amplitude identity gives
+$u_0-a=-\int_h^\infty N_0(s)\dd s=O(e^{-h})$.
+Inductively, the difference between $u_j$ and an antiderivative of
+$P_{j-1}$ has an integrable derivative and therefore a finite limiting
+constant. Choose that constant as $\beta_j$. Integrating the derivative
+from $h$ to infinity gives the stated error. For example,
+\[
+ \beta_j=1+\int_0^\infty
+ \{u_{j-1}(s)-P_{j-1}(s)+N_j(s)\}\dd s\quad(j\ge1).
+\]
+\end{proof}
+
+\begin{corollary}[Second-order mean and variance]
+Put $L=\log n$ and, when $c\ge1$, $b_1=\beta_1/a$. Then
+\begin{align*}
+ \frac\mu n\mathbb ED_n
+ ={}& L+c\log L+\log\lambda+\gamma\\
+ &+\frac{c^2\log L+c(\log\lambda+\gamma)+cb_1}{L}
+ +O\left(\frac{(1+\log L)^2}{L^2}\right),
+\end{align*}
+and
+\[
+ \Var(\mu D_n/n)
+ =\frac{\pi^2}{6}\left(1+\frac{2c}{L}\right)
+ +O\left(\frac{(1+\log L)^2}{L^2}\right).
+\]
+The same variance expansion holds for $T_n$. For $c=0$, all displayed
+$c$-dependent corrections vanish and no $\beta_1$ is needed.
+\end{corollary}
+\begin{proof}
+Let $E$ have a rate-one exponential law and set $G=-\log E$.
+Except for the event $E\ge n$, of probability $e^{-n}$, the fluid random
+variable $W_n$ is the unique solution of $nv_c(W_n)=E$. The polynomial tail
+gives, in the central range,
+\[
+ W_n=L+c\log W_n+\log\lambda+G+\frac{c\beta_1/a}{W_n}
+ +O(W_n^{-2}).
+\]
+If $d=c\log L+\log\lambda+G$, one substitution gives
+\[
+ W_n=L+d+\frac{cd+c\beta_1/a}{L}
+ +O\left(\frac{(1+\log L+|G|)^2}{L^2}\right).
+\]
+This estimate holds in every fixed $L^p$ norm: first restrict to
+$|G|\le A\log L$, where the Taylor estimates are uniform, and then use
+the exponential right and double-exponential left Gumbel tails, together
+with the fluid tail bounds, to remove the restriction. The cutoff constant
+may be chosen for each requested $p$ and error order. Thus
+$\mathbb EG=\gamma$ and $\Var(G)=\pi^2/6$ give the formulas for $W_n$.
+The quantitative moment comparison proved above has an error smaller than
+every fixed inverse power of $\log n$, so the formulas pass to the actual
+completion time. The Poissonization variance correction is
+$O(\log n/n)$ and is also negligible here.
+\end{proof}
+
+For every prescribed finite order, continuing this implicit inversion gives
+an expansion in powers of $1/\log n$, with coefficients polynomial in
+$\log\log n$. The entire hierarchy is determined by the finite list
+$\beta_0,\ldots,\beta_c$ and Gumbel moments. A polynomial rate to the
+$n$-dependent fluid law is compatible with a much slower rate to the fixed
+Gumbel normalization: truncating the deterministic fluid tail introduces
+the inverse-logarithmic corrections displayed above.
+
+Numerically,
+\[
+\begin{array}{c|rr}
+g&a&\beta_1/a\\\hline
+1&1&1\\
+2&2&4.154882364128\\
+3&4.289652925204&15.17998065462
+\end{array}
+\]
+For $g=2$, the further value $\beta_2\approx38.50221030$ follows from the
+three-layer integration. These large lower-layer constants help explain
+the slow convergence of short asymptotic expansions. The full fluid
+integral retains these constants automatically.
+
+\input{finite_and_beta.tex}
+\input{unbounded_and_counterexample.tex}
+
+\section{Literature positioning and recommended revision}
+
+For fixed $J=g$ and sampling with replacement, the process is exactly
+Greedy[$g$] balanced allocation. Mitzenmacher's thesis~\cite{MitzenmacherThesis},
+Section 4.2.2, equation (4.3), gives
+\[
+ \frac{\dd s_i}{\dd t}=s_{i-1}^g-s_i^g,
+ \qquad s_i(t)=1-v_{i-1}(gt),
+\]
+where $t$ is the number of allocated balls divided by $n$.
+The published differential-equation treatment is
+Mitzenmacher~\cite{Mitzenmacher1999}. The thesis explicitly considers fixed
+load level and fixed time in this argument; that statement does not itself
+supply the logarithmically growing-time extinction theorem. Xu and
+Tang~\cite{XuTang} already cite the thesis and discuss the power of two choices.
+The repository's current literature comparison should add this connection.
+
+Doumas and Spektor~\cite{DoumasSpektor} treat the one-copy greedy distinct-batch
+case, including refined mean expansions, a Gumbel law, and variance
+asymptotics (their Theorems 14, 17, 20, and 23). Their constant is
+$C_g=(\log a_g)/g$. Their stated scope is one complete set; it does not
+include the arbitrary fixed-copy point process and moment theorem audited
+here. Their stated quantitative convergence claim was identified but its
+full proof was not independently validated in this review.
+
+Barbour, Hamza, Kaspi and Klebaner~\cite{BarbourEtAl} provide related
+fluid-to-branching arguments for extinction and Gumbel limits. Their boundary
+theorem assumes irreducibility and a simple leading eigenvalue. Here the
+linear lower-tail operator for $m>1$ is the reducible Jordan chain $-I+S$,
+where $S$ is the one-step lower shift. Its polynomial factor $h^{m-1}$
+produces the additional $(m-1)\log\log n$ term. This explains why that
+theorem is relevant methodology without being a direct substitute for the
+proof here. The literature search found no matching prior theorem for the
+full fixed-$m>1$ result; that is a bounded search finding, not a guarantee
+of priority.
+
+A revision can preserve the existing fixed-parameter theorem and add the
+results in this note as separate statements: the full-fluid quantitative
+theorem; the polynomial-tail and inverse-logarithmic corollaries; the global
+mean certificate; and the sharp logarithmic-moment extension, explicitly
+restricted to sampling with replacement. The exact $g=2$ constant is a useful
+worked example. Any sharper $1/n$-type claim should allow logarithmic factors
+and distinguish the two sampling rules. Growing $m$, population-dependent
+unbounded batch laws, nonuniform type weights, and a moving-histogram normal
+limit remain separate questions.
+
+\begin{thebibliography}{9}
+\bibitem{XuTang}
+W. Xu and A. K. Tang, A generalized coupon collector problem,
+\emph{Journal of Applied Probability} \textbf{48} (2011), 1081--1094.
+\href{https://doi.org/10.1239/jap/1324046020}{doi:10.1239/jap/1324046020}.
+\bibitem{MitzenmacherThesis}
+M. Mitzenmacher, \emph{The Power of Two Choices in Randomized Load Balancing},
+Ph.D. thesis, University of California, Berkeley (1996).
+\href{https://www.eecs.harvard.edu/~michaelm/postscripts/mythesis.pdf}{Author-hosted text}.
+\bibitem{Mitzenmacher1999}
+M. Mitzenmacher, Studying balanced allocations with differential equations,
+\emph{Combinatorics, Probability and Computing} \textbf{8} (1999), 473--482.
+\href{https://doi.org/10.1017/S0963548399003946}{doi:10.1017/S0963548399003946}.
+\bibitem{DoumasSpektor}
+A. V. Doumas and S. Spektor, Two Multi--Draw Coupon Collector models with
+different retention rules, preprint (2026),
+\href{https://arxiv.org/abs/2607.01463}{arXiv:2607.01463}.
+\bibitem{BarbourEtAl}
+A. D. Barbour, K. Hamza, H. Kaspi and F. C. Klebaner,
+Escape from the boundary in Markov population processes,
+\href{https://arxiv.org/abs/1312.5788}{arXiv:1312.5788}.
+\bibitem{DLMF14}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/14.8}{Section 14.8, Behavior at Singularities},
+and \href{https://dlmf.nist.gov/14.9}{Section 14.9, Connection Formulas},
+especially equations 14.8.3 and 14.9.10.
+\end{thebibliography}
+\end{document}

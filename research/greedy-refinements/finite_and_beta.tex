@@ -1,0 +1,379 @@
+\section{Sharper rates and a global finite-state mean certificate}
+
+We use the normalized Poissonized time in which trials occur at rate
+$n/\mu$, where $\mu=\mathbb E J>0$.  The batch law is supported on
+$\{0,\ldots,d\}$; in the subset convention assume $n\ge d$.  All types
+have a common target multiplicity.  For a state with $K$ unfinished types,
+let $r_1,\ldots,r_K$ be their positive residual quotas and put
+\[
+ s=\sum_{i=1}^K r_i,\qquad
+ \kappa=\frac{\mathbb E[J(J-1)]}{\mu}.
+\]
+Larger residual quota therefore means smaller current load.  Write
+\[
+ F_n(k)=\frac n\mu\begin{cases}
+  1-\mathbb E(1-k/n)^J,&\text{replacement sampling},\\[2pt]
+  1-\mathbb E\!\left[\binom{n-k}{J}/\binom nJ\right],
+       &\text{subset sampling}.
+ \end{cases}
+\]
+As usual, $\binom a0=1$ and $\binom ab=0$ for integers $b>a\ge0$.
+We may use uniform tie breaking among distinct offered types of minimum
+load, because the histogram law and unlabelled completion times are
+independent of the allowed tie rule.  If a load class has $N>0$ types and
+there are $L$ types below it, its per-type rate is
+\[
+ q=\frac{F_n(L+N)-F_n(L)}N.
+\]
+
+\begin{lemma}[Sharpened rate coefficient]\label{lem:review-sharp-rates}
+The function $F_n$ has nonnegative, nonincreasing increments bounded by
+one.  In every state, every unfinished type has rate
+\[
+ 0\le q_i\le1,\qquad 1-q_i\le\kappa K/n.
+\]
+For subset sampling and $n\ge2$, the stronger inequality
+\[
+ 1-q_i\le\kappa\frac{K-1}{n-1}\le\kappa K/n
+\]
+holds.  These inequalities do not require sparsity, nor the additional
+restriction $n\ge2d$.
+\end{lemma}
+
+\begin{proof}
+For replacement sampling write $F_n(k)=nf(k/n)$.  Then
+\[
+ f'(x)=\frac{\mathbb E[J(1-x)^{J-1}]}\mu\in[0,1],
+ \qquad
+ 1-f'(x)\le\frac{\mathbb E[J(J-1)]}\mu x=\kappa x.
+\]
+Terms with $J=0$ are interpreted as zero.  The derivative is
+nonincreasing, so all the assertions about increments follow, and a
+secant through arguments at most $K/n$ is at least $1-\kappa K/n$.
+
+For a deterministic nonzero subset size $\ell$, its contribution to
+$F_n(k+1)-F_n(k)$ is
+\[
+ \frac\ell\mu\,
+ \frac{\binom{n-k-1}{\ell-1}}{\binom{n-1}{\ell-1}}.
+\]
+The ratio is the probability that a uniform $(\ell-1)$-subset of
+$n-1$ types avoids a prescribed $k$-set.  It is nonincreasing in $k$,
+lies in $[0,1]$, and its deficit is at most
+$(\ell-1)k/(n-1)$ by a union bound.  Averaging over $\ell=J$ gives
+\[
+ 0\le F_n(k+1)-F_n(k)\le1,\qquad
+ 1-\{F_n(k+1)-F_n(k)\}\le\kappa k/(n-1).
+\]
+Each class rate is an average of these increments with $k\le K-1$.
+Finally, $(K-1)/(n-1)\le K/n$ for $K\le n$.  The remaining case
+$n=1$ in the subset convention has $J\in\{0,1\}$, $\kappa=0$, and
+rate one for its unfinished type.
+\end{proof}
+
+When $\kappa=0$, the model has $J\in\{0,1\}$ and all unfinished
+types have rate one.  Bounds containing $1/\kappa$ should consequently
+be stated with this case separated.  For a bounded law with
+$\kappa>0$ and target multiplicity at least two, the coefficient
+$\kappa$ cannot be reduced uniformly over states and population sizes:
+take a singleton higher-load unfinished class above $K-1$ lower-load
+types, with $K\to\infty$ and $K/n\to0$.  Its rate is
+$F_n(K)-F_n(K-1)$, and expansion of either finite-batch avoidance
+formula gives
+$n[1-\{F_n(K)-F_n(K-1)\}]/K\to\kappa$.
+
+\begin{proposition}[Global finite-state mean certificate]
+\label{prop:review-global-mean}
+Let $\tau$ and $D_{\rm rem}$ be the remaining completion times in
+normalized Poissonized time and number of trials, respectively.  Let
+\[
+ H(r_1,\ldots,r_K)=\mathbb E\max_{1\le i\le K}G_i,
+ \qquad G_i\overset{\rm independent}{\sim}
+              \operatorname{Gamma}(r_i,1).
+\]
+For every starting state with $K\ge1$, define the computable coefficient
+\[
+ A_{n,K}=\max_{1\le k\le K}
+       \left(\frac1{F_n(k)}-\frac1k\right).
+\]
+Then
+\begin{equation}\label{eq:review-exact-mean-certificate}
+ 0\le\mathbb E\tau-H(r_1,\ldots,r_K)\le A_{n,K}s.
+\end{equation}
+In particular, for either sampling convention,
+\begin{equation}\label{eq:review-global-trial-bound}
+ 0\le\mathbb E D_{\rm rem}-\frac n\mu H(r_1,\ldots,r_K)
+       \le\frac\kappa\mu s.
+\end{equation}
+For subset sampling with $n\ge2$, the stronger bound is
+\begin{equation}\label{eq:review-subset-trial-bound}
+ 0\le\mathbb E D_{\rm rem}-\frac n\mu H(r_1,\ldots,r_K)
+       \le\frac{n\kappa}{\mu}
+           \frac{K-1}{(n-1)K}s.
+\end{equation}
+There is no sparsity condition.  If $K=0$, set $H=A_{n,0}=0$ and
+all errors are zero.  In the subset model with $K=1$, the mean error is
+exactly zero, including the case $n=1$.
+\end{proposition}
+
+\begin{proof}
+For integers $r\ge1$, let $F_r(t)$ and $f_r(t)$ be the distribution
+function and density of $\operatorname{Gamma}(r,1)$, and set $F_0(t)=1$.
+Removing a zero residual quota does not change $H$.  Define
+\[
+ d_i(r)=H(r)-H(r-e_i).
+\]
+The Erlang identity $F_{r-1}-F_r=f_r$ gives
+\begin{align*}
+ d_i(r)
+ &=\int_0^\infty f_{r_i}(t)
+             \prod_{\ell\ne i}F_{r_\ell}(t)\,dt\\
+ &=\mathbb P\{G_i=\max_\ell G_\ell\}.
+\end{align*}
+In particular $d_i\ge0$ and $\sum_i d_i=1$.  This identity includes
+$r_i=1$; for $K=1$ it gives $H(r_1)=r_1$ and $d_1=1$.
+
+The quantities $d_i$ are ordered in the same way as the residual quotas.
+Indeed, when $a\ge b$, the density ratio
+\[
+ \frac{f_a(t)}{f_b(t)}
+   =t^{a-b}\frac{(b-1)!}{(a-1)!}
+\]
+is nondecreasing.  For $t>0$, integrating this ratio against $f_b$
+on $[0,t]$ shows that $F_a(t)/F_b(t)\le f_a(t)/f_b(t)$.
+Therefore, when $r_i\ge r_j$,
+\[
+ d_i-d_j=\int_0^\infty
+       (f_{r_i}F_{r_j}-f_{r_j}F_{r_i})
+       \prod_{\ell\ne i,j}F_{r_\ell}\,dt\ge0.
+\]
+The rates $q_i$ have the same ordering: larger quota means smaller load,
+and earlier secants of the concave function $F_n$ are larger.  Chebyshev's
+inequality for similarly ordered finite sequences now gives
+\[
+ \sum_i q_i d_i\ge
+ \frac{(\sum_iq_i)(\sum_i d_i)}K=\frac{F_n(K)}K.
+\]
+
+Let $\mathcal L$ be the generator of the actual residual-quota chain and
+let $S(r)=\sum_i r_i$.  Then
+\[
+ \mathcal LH=-\sum_i q_i d_i,\qquad
+ \mathcal LS=-F_n(K),\qquad
+ 0\le\sum_i q_i d_i\le1.
+\]
+There are exactly $s$ state-changing jumps until absorption, and every
+nonabsorbing state has total rate at least $F_n(1)>0$.  The absorption
+time is integrable.  Applying Dynkin's formula first at $\tau\wedge t$
+and then sending $t\to\infty$ therefore gives
+\[
+ H(r)=\mathbb E\int_0^\tau\sum_iq_i(t)d_i(t)\,dt,
+ \qquad
+ s=\mathbb E\int_0^\tau F_n(K(t))\,dt.
+\]
+Consequently,
+\begin{align*}
+ 0\le\mathbb E\tau-H(r)
+ &\le\mathbb E\int_0^\tau
+       \left(1-\frac{F_n(K(t))}{K(t)}\right)\,dt\\
+ &\le A_{n,K}\,
+       \mathbb E\int_0^\tau F_n(K(t))\,dt
+   =A_{n,K}s.
+\end{align*}
+The process $K(t)$ is nonincreasing, which justifies using the initial
+$K$ in the maximum.
+
+For replacement sampling, let $X$ count the offered occurrences in a
+prescribed $k$-set.  Then
+\[
+ \mathbb EX=\mu k/n,\qquad
+ \mathbb EX^2=\mu k/n+\mathbb E[J(J-1)](k/n)^2.
+\]
+Cauchy--Schwarz gives
+$\mathbb P(X>0)\ge(\mathbb EX)^2/\mathbb EX^2$, and hence
+\[
+ F_n(k)\ge\frac{k}{1+\kappa k/n},\qquad
+ \frac1{F_n(k)}-\frac1k\le\frac\kappa n.
+\]
+For subsets, the corresponding second moment is
+\[
+ \mathbb EX^2=\mu k/n+
+      \mathbb E[J(J-1)]\frac{k(k-1)}{n(n-1)},
+\]
+so
+\[
+ F_n(k)\ge\frac{k}{1+\kappa(k-1)/(n-1)},\qquad
+ \frac1{F_n(k)}-\frac1k
+   \le\kappa\frac{k-1}{(n-1)k}
+   \le\kappa\frac{K-1}{(n-1)K}\le\frac\kappa n.
+\]
+Finally, independent exponential trial intervals give the exact identity
+$\mathbb E\tau=(\mu/n)\mathbb E D_{\rm rem}$.
+This proves all assertions.
+\end{proof}
+
+\begin{proposition}[A smaller sparse-state coefficient]
+\label{prop:review-sparse-mean}
+If $u=\kappa K/n<2$, then, for either convention,
+\[
+ 0\le\mathbb E\tau-H(r)\le
+       \frac{\kappa s}{n(2-u)},\qquad
+ 0\le\mathbb E D_{\rm rem}-\frac n\mu H(r)
+       \le\frac{\kappa s}{\mu(2-u)}.
+\]
+In particular, under the usual sparse condition $u\le1/2$, these upper
+bounds are at most $2\kappa s/(3n)$ and $2\kappa s/(3\mu)$,
+respectively.
+\end{proposition}
+
+\begin{proof}
+The first Bonferroni inequality gives
+\[
+ F_n(k)\ge k-\frac{\kappa k^2}{2n}
+\]
+for replacement sampling.  For subsets the subtracted term is
+$\kappa k(k-1)/[2(n-1)]$, which is no larger.
+Thus, for $1\le k\le K$,
+\[
+ \frac1{F_n(k)}-\frac1k
+ \le\frac{\kappa}{2n\{1-\kappa k/(2n)\}}
+ \le\frac{\kappa}{n(2-u)}.
+\]
+Apply Proposition~\ref{prop:review-global-mean}.
+\end{proof}
+
+The exact coefficient $A_{n,K}$ is inexpensive to evaluate when a finite
+recursion is truncated: it requires only the $K$ values $F_n(1),\ldots,
+F_n(K)$.  The certificate and its proof apply at dense states as well as
+sparse ones.  They concern the mean completion time and do not assert
+a dense-state pathwise comparison with independent clocks.  The global
+replacement mean bound also remains valid for an unbounded batch law
+with $0<\mu<\infty$ and $\mathbb E[J(J-1)]<\infty$, by the same
+concavity and second-moment argument.
+
+\subsection{Why the proposed direct lost-clock shortcut fails}
+
+Although the finite mean coefficient can be improved, it is not legitimate
+to replace $\mathbb E\sum_iR_i$ by $\sum_i r_i$ in the common-clock
+error
+\[
+ \Delta=\frac\kappa n\int_0^\infty K(t)\,dt
+       =\frac\kappa n\sum_i R_i.
+\]
+For example, take replacement sampling with $g=2$, $n\ge4$, and a single
+unfinished type needing one copy.  Then $\kappa=1$ and
+\[
+ q=1-\frac1{2n},\qquad
+ \mathbb ER_1=\frac1q>1,\qquad
+ \mathbb E\Delta=\frac1{nq}>\frac1n\sum_i r_i.
+\]
+The counterexample is arbitrarily sparse as $n$ increases.  The actual
+mean completion error is only $1/(2n-1)$, and the exact certificate
+\eqref{eq:review-exact-mean-certificate} attains equality in this example.
+The improved mean theorem follows from the generator applied to the
+gamma-maximum potential $H$, not from the invalid shortcut for $\Delta$.
+
+\section{An exact second-layer constant for two choices}
+
+For deterministic batch size $g=2$, the fluid equations have
+$f(x)=x-x^2/2$ and
+\[
+ v_0(h)=\frac2{1+e^h}.
+\]
+The next constant can be evaluated explicitly.  To avoid confusing a
+special-function degree with the batch law, put
+\[
+ \rho=\frac{\sqrt5-1}{2},\qquad \rho(\rho+1)=1.
+\]
+
+\begin{proposition}[Two-choice second-layer constant]
+\label{prop:review-two-choice-beta}
+The fluid solution $v_1(0)=1$ satisfies
+\[
+ v_1(h)=e^{-h}\{2h+\beta_1+O(h^2e^{-h})\},
+\]
+where, with $a=2$,
+\begin{equation}\label{eq:review-beta-exact}
+ \frac{\beta_1}{a}
+ =\pi\tan\!\left(\frac{\pi\rho}{2}\right)
+       +1-2\gamma-2\psi(\rho+1)
+ =4.1548823641276848072779975386470991045660\ldots.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $z=e^{-h}$ and write $v_1$ as a function of $z$.  Its Riccati equation
+is
+\[
+ z\frac{dv_1}{dz}
+   =v_1-\frac{v_1^2}{2}-\frac{2z}{(1+z)^2},
+ \qquad v_1(1)=1.
+\]
+The substitution $v_1=2zu_z/u$ gives
+\[
+ u_{zz}+\frac{u}{z(1+z)^2}=0,
+ \qquad u_z(1)=\frac{u(1)}2.
+\]
+One can initially define $u$ by integrating its logarithmic derivative
+from the fluid solution, so $u$ is positive on $0<z\le1$.
+Set
+\[
+ t=\frac{1-z}{1+z}=\tanh(h/2),\qquad u=(1+z)w(t).
+\]
+Direct differentiation gives
+\[
+ (1-t^2)w''+w=0,\qquad w'(0)=0.
+\]
+
+Use real Ferrers functions $P_\rho,Q_\rho$ on $(-1,1)$, and set
+\[
+ A=1-\cos(\pi\rho),\qquad
+ B=\frac{2\sin(\pi\rho)}\pi,
+ \qquad Y(t)=A P_\rho(t)+B Q_\rho(t).
+\]
+The Ferrers connection formula \cite[Eq.~14.9.10]{DLMF14} gives
+$Y(0)=0$.  Legendre's equation and $\rho(\rho+1)=1$ show that
+\[
+ w=(1-t^2)Y',\qquad w'=-Y
+\]
+solve the required equation and boundary condition.  The nontrivial
+solution $Y$ with $Y(0)=0$ has $Y'(0)\ne0$, so this represents the
+desired $w$ up to a nonzero constant, which does not affect $u_z/u$.
+
+The endpoint formulas \cite[Eqs.~14.8.1 and 14.8.3]{DLMF14} give
+\[
+ P_\rho(t)=1+O(1-t),\qquad
+ Q_\rho(t)=\frac12\log\frac2{1-t}-\gamma-\psi(\rho+1)
+       +O\bigl((1-t)|\log(1-t)|\bigr).
+\]
+Since $w'=-Y=O(|\log(1-t)|)$, $w$ has a finite limit at $t=1$.
+The identity $Y'=w/(1-t^2)$ and the logarithmic coefficient of $Y$
+identify this limit as $B$.  Integrating $w'=-Y$ also gives
+$w(t)=B+O((1-t)|\log(1-t)|)$.  This argument does not differentiate
+an asymptotic remainder.
+
+As $h\to\infty$, therefore,
+\[
+ \frac{Y(t)}B=\frac h2+\frac AB-\gamma-\psi(\rho+1)+O(he^{-h}),
+ \qquad w(t)=B+O(he^{-h}).
+\]
+Differentiating the exact transformation, rather than an expansion,
+gives
+\[
+ e^h v_1(h)=\frac{2u_z}{u}
+     =(1+t)\left[1+(1+t)\frac{Y(t)}{w(t)}\right].
+\]
+Substitution yields
+\[
+ e^h v_1(h)
+ =2h+\frac{4A}{B}+2-4\gamma-4\psi(\rho+1)
+       +O(h^2e^{-h}).
+\]
+Finally,
+\[
+ \frac{2A}{B}
+   =\pi\frac{1-\cos(\pi\rho)}{\sin(\pi\rho)}
+   =\pi\tan(\pi\rho/2),
+\]
+which proves \eqref{eq:review-beta-exact}.
+\end{proof}
