@@ -1,0 +1,293 @@
+\section{A sharp logarithmic-moment extension}
+\label{sec:unbounded-batches}
+
+This section uses sampling with replacement. Let $J$ have a fixed law on
+$\{0,1,\ldots\}$ with $0<\mu=\mathbb E J<\infty$. At each trial, sample
+$J$ independent uniform types from $n$ types and retain one least-collected
+offered type; an empty batch contributes nothing. Fix $m\ge1$, put $c=m-1$,
+and let $C_{i,n}$ be type $i$'s $m$th-copy trial, with decreasing order
+statistics $D_{1,n}>\cdots>D_{n,n}$. Define
+\[
+ B_n=\log n+c\log\log n,\qquad
+ f(x)=\frac{1-\mathbb E(1-x)^J}{\mu},\qquad
+ \varepsilon(x)=1-f'(x),\qquad
+ \mathcal D(\delta)=\int_0^\delta\frac{\varepsilon(x)}x\,dx.
+\]
+Here and below $0\log0=0$. Poissonized trials occur at rate $n/\mu$.
+The associated fluid profile is
+\[
+ v_{-1}=0,\qquad v_j'=-f(v_j)+f(v_{j-1}),\qquad
+ v_j(0)=1\quad(0\le j\le c).
+\]
+
+\begin{theorem}[Sharp batch-law condition]
+\label{thm:logarithmic-batch-moment}
+If $\mathbb E[J\log J]<\infty$, then
+\[
+ a_\nu=\exp\left\{\int_0^1
+       \left(\frac1{f(x)}-\frac1x\right)\,dx\right\}<\infty,
+ \qquad \lambda=\frac{a_\nu}{c!},
+\]
+and
+\[
+ \sum_{i=1}^n\delta_{\mu C_{i,n}/n-B_n}
+ \ \Longrightarrow\ \operatorname{PPP}(\lambda e^{-y}\,dy).
+\]
+For each fixed $r$, the vector $(\mu D_{j,n}/n-B_n)_{j=1}^r$
+converges to $(\log\lambda-\log S_j)_{j=1}^r$, where
+$S_j=E_1+\cdots+E_j$ for independent rate-one exponentials.
+Every fixed absolute moment of its norm and every mixed polynomial moment
+converges. These conclusions concern trial counts, not the total number of
+individual coupons offered.
+
+Conversely, if $\mathbb E[J\log J]=\infty$ while $\mu<\infty$, then
+$a_\nu=\infty$ and, for each fixed $j$,
+\[
+ \frac{\mu D_{j,n}}n-B_n\xrightarrow{\mathbb P}+\infty.
+\]
+Thus the logarithmic-moment condition is necessary and sufficient for the
+finite-amplitude normalization above.
+\end{theorem}
+
+\begin{lemma}[Dini and harmonic-moment identities]
+\label{lem:dini-harmonic-identities}
+Put $\alpha=\mathbb P(J>0)/\mu$. Then $f\in C^1[0,1]$,
+$\alpha x\le f(x)\le x$, and $\varepsilon$ is increasing and concave with
+$\varepsilon(0)=0$. Writing $H_j=\sum_{k=1}^j k^{-1}$ and $H_0=0$,
+\begin{align*}
+ \int_0^1\frac{x-f(x)}{x^2}\,dx
+   &=\frac1\mu\mathbb E[JH_J-J],\\
+ \mathcal D(1)
+   &=\frac1\mu\sum_{j\ge1}\mathbb P(J=j)jH_{j-1}.
+\end{align*}
+Both identities allow the value $+\infty$. Moreover, if the first displayed
+quantity is $A$, then $A\le\log a_\nu\le A/\alpha$. In particular,
+$a_\nu<\infty$ and $\mathcal D(1)<\infty$ are each equivalent to
+$\mathbb E[J\log J]<\infty$.
+\end{lemma}
+\begin{proof}
+Differentiation under the expectation is justified by domination by $J$:
+\[
+ f'(x)=\frac1\mu\sum_{j\ge1}\mathbb P(J=j)j(1-x)^{j-1}.
+\]
+Each summand of $\varepsilon$ is a nonnegative multiple of
+$1-(1-x)^{j-1}$, proving its asserted properties. A nonempty batch hits a
+set of relative size $x$ with probability at least $x$, giving the lower
+bound for $f$; the upper bound is the union bound. For an integer $j\ge1$,
+integration by parts gives
+\[
+ \int_0^1\frac{jx-1+(1-x)^j}{x^2}\,dx
+ =-(j-1)+j\int_0^1\frac{1-(1-x)^{j-1}}x\,dx
+ =jH_j-j.
+\]
+Tonelli proves both identities. Finally
+\[
+ \frac{x-f(x)}{x^2}\le\frac1{f(x)}-\frac1x
+ \le\frac1\alpha\frac{x-f(x)}{x^2},
+\]
+and $H_j\sim\log j$ gives the equivalences.
+\end{proof}
+
+\begin{lemma}[Clock error under a Dini condition]
+\label{lem:dini-clock-error}
+Condition on the history at a deterministic entrance time $b$. Suppose
+$K\le\delta n$ types are unfinished and $\varepsilon(\delta)\le1/2$.
+If their residual copy requirements are $r_i\in\{1,\ldots,m\}$, there are
+conditionally independent $G_i\sim\operatorname{Gamma}(r_i,1)$ and actual
+residual completion times $R_i$ such that
+\[
+ G_i\le R_i\le G_i+\Delta\quad\hbox{for every unfinished }i,
+ \qquad
+ \|\Delta\|_{p\mid\mathcal F_b}
+ \le4(p+m\log2)\mathcal D(\delta)\quad(p\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Histogram laws do not depend on the tie rule, so use symmetric ties. The
+aggregate rate for hitting $k$ types is exactly $F_n(k)=nf(k/n)$.
+A type's rate is a secant slope of $f$ over an interval contained in
+$[0,K(h)/n]$. Concavity therefore gives
+\[
+ 1-\varepsilon(K(h)/n)\le q_i(h)\le1.
+\]
+Use independent unit-rate internal Poisson clocks, advancing type $i$'s
+clock at its current rate $q_i$. Exponential memorylessness verifies the
+finite-state chain's transition rates. There are at most $mK$ remaining
+state changes and their total rate is $F_n(K(h))\ge\alpha K(h)>0$ before
+completion, so all completions occur almost surely. If $G_i$ is its
+$r_i$th internal arrival threshold, then
+\[
+ G_i=\int_0^{R_i}q_i(b+t)\,dt,
+ \qquad
+ R_i-G_i=\int_0^{R_i}(1-q_i(b+t))\,dt.
+\]
+Since $K(h)$ is nonincreasing, $q_i\ge1/2$ and $R_i\le2G_i$.
+Set
+\[
+ \Delta=\int_0^\infty
+       \varepsilon(K(b+t)/n)\,dt.
+\]
+This dominates every lost clock time, while
+$K(b+t)\le\sum_{i=1}^K\mathbf1_{\{G_i>t/2\}}$.
+
+For an increasing concave function $e$ with $e(0)=0$,
+\[
+ \|e(X)\|_p\le e(\|X\|_p),\qquad X\ge0,\quad p\ge1.
+\]
+Indeed, $g(s)=e(s^{1/p})^p$ is concave: at differentiability points, writing
+$t=s^{1/p}$, its derivative is
+$e'(t)(e(t)/t)^{p-1}$, a product of two nonnegative nonincreasing functions.
+Jensen proves the assertion, with the same argument using one-sided
+derivatives if needed. Conditional Minkowski, followed by this inequality,
+gives
+\[
+ \|\Delta\|_{p\mid\mathcal F_b}
+ \le\int_0^\infty
+   \varepsilon\bigl(\delta Q_m(t/2)^{1/p}\bigr)\,dt,
+ \qquad Q_m(u)=\mathbb P(\operatorname{Gamma}(m,1)>u).
+\]
+Initially apply Minkowski on a finite time interval, then use monotone
+convergence. Since $Q_m(t/2)\le\min\{1,2^m e^{-t/4}\}$, splitting the
+integral at $t_0=4m\log2$ bounds it by
+$t_0\varepsilon(\delta)+4p\mathcal D(\delta)$.
+Concavity gives $\varepsilon(x)\ge(x/\delta)\varepsilon(\delta)$ on
+$[0,\delta]$, hence $\varepsilon(\delta)\le\mathcal D(\delta)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:logarithmic-batch-moment}]
+The drift is Lipschitz because $0\le f'\le1$. Normalized histogram jumps
+still have size $1/n$, at trial rate $n/\mu$, so the fixed-time exponential
+concentration argument applies verbatim. The global phase bound also
+persists: $F_n(k)\ge\alpha k$ in continuous time and success probability
+at least $\mathbb P(J>0)k/n$ in discrete time give
+\[
+ \mathbb E T_n^p=O((\log n)^p),\qquad
+ \mathbb E D_{1,n}^p=O((n\log n)^p)
+\]
+for every fixed $p$, uniformly over initial states with nonnegative loads.
+
+We verify the only changed deterministic estimate. The ordered fluid
+coordinates decrease to zero. Since $f(x)/x\to1$, for any fixed $\rho<1$
+and all sufficiently large $h$,
+$v_j'\le-\rho v_j+v_{j-1}$. Induction yields
+$v_j(h)=O((1+h)^j e^{-\rho h})$. The Dini condition consequently implies
+\[
+ \int_0^\infty\varepsilon(v_j(h))\,dh<\infty:
+\]
+absorb the polynomial into a slower exponential and substitute
+$x=C e^{-\rho' h}$ in the tail integral. Let $w_j=e^h v_j$ and
+$d(x)=x-f(x)$. For $j\ge1$,
+\[
+ w_j'=w_{j-1}+N_j,\qquad
+ N_j=e^h\{d(v_j)-d(v_{j-1})\},\qquad
+ 0\le N_j\le\varepsilon(v_j)w_j.
+\]
+Separation of variables gives $w_0\to a_\nu$. Gronwall with the integrable
+coefficient $\varepsilon(v_j)$ and induction give
+$w_j=O((1+h)^j)$. Dominated convergence then gives
+$h^{-j}\int_0^hN_j(s)\,ds\to0$ for $j\ge1$. Integrating the equation for
+$w_j$ proves
+\[
+ v_j(h)\sim a_\nu h^j e^{-h}/j!.
+\]
+
+Choose a fixed large $b$ and put $\delta_b=2v_c(b)$. Except on an event
+of probability $O_b(e^{-a_b n})$, the entrance state satisfies
+$K(b)\le\delta_b n$ and $L_0(b)\ge v_0(b)n/2$.
+The independent gamma-array calculation therefore gives the ideal late
+point process and order statistics with parameter
+$\lambda_b=e^bv_0(b)/c!$. The preceding clock lemma replaces the old
+$O_p(\delta_b)$ error by
+$4(p+m\log2)\mathcal D(\delta_b)\to0$ as $b\to\infty$.
+On the exceptional entrance event, Cauchy--Schwarz and the coarse global
+moments give an error tending to zero in every fixed $L^p$.
+Taking $n\to\infty$ first and then $b\to\infty$ proves the asserted
+joint laws. For compactly supported point-process tests, the ideal expected
+count in an enlarged compact interval converges to its finite Poisson
+mean; the common clock error and uniform continuity transfer the Laplace
+functionals. Since $\lambda_b\to\lambda<\infty$, these bounds suffice.
+
+For moments, fix just one admissible $b_0$. The gamma-array moment bounds
+and the clock bound give bounded centered $L^q$ norms for every finite $q$.
+Choosing $q$ larger than the requested degree proves uniform integrability
+and hence all asserted moments. Independent exponential interarrival
+clocks and the coarse trial-count bounds give de-Poissonization error
+$O_{L^{2q}}(\sqrt{\log n/n})$, uniformly over all completions, completing
+the finite-amplitude case.
+
+If $\mathbb E[J\log J]=\infty$, the scalar separation formula instead gives
+$e^bv_0(b)\to\infty$. Fix $b$. The global bound $q_i\le1$ still couples
+actual residual times above the independent gamma thresholds, without
+sparsity. The fixed-time fluid limit and gamma-array limit remain valid
+for this fixed $b$, with $\lambda_b=e^bv_0(b)/c!$. For every fixed $y$,
+\[
+ \limsup_n\mathbb P(T_n-B_n\le y)
+ \le\exp\{-\lambda_b e^{-y}\}\longrightarrow0
+ \quad(b\to\infty).
+\]
+For the $j$th last completion use the corresponding ideal order statistic
+$\log\lambda_b-\log S_j$; fixed-time concentration ensures at least $j$
+unfinished types with probability tending to one. The same unchanged
+de-Poissonization estimate proves divergence for the trial-count statistics.
+\end{proof}
+
+The Dini modulus $\mathcal D(\delta)$ may tend to zero arbitrarily slowly.
+The bounded-batch polynomial error estimate therefore does not extend
+automatically under this sharp logarithmic-moment assumption.
+
+\section{A logarithmic correction to the fluid mean error}
+\label{sec:fluid-mean-counterexample}
+
+The observed numerical accuracy of the fluid mean does not imply a
+universal $O(1/n)$ error for both sampling conventions. Already $g=2,m=1$
+gives an exact counterexample for distinct sampling. Let $T_n$ be the
+Poissonized completion time at trial rate $n/2$, put
+$\ell_n=\log(2n)+\gamma$, and define
+\[
+ I_n=\int_0^\infty(1-e^{-nv_0(h)})\,dh,
+ \qquad v_0(h)=\frac2{1+e^h}.
+\]
+
+\begin{proposition}[Distinct and replacement sampling have different errors]
+\label{prop:fluid-mean-logarithmic-error}
+For $g=2,m=1$, distinct sampling satisfies
+\[
+ \mathbb E T_n-I_n
+ =\frac{7/4-\ell_n/2}{n}
+   +O\left(\frac{\log n}{n^2}\right)
+ \sim-\frac{\log n}{2n}.
+\]
+With replacement, instead,
+\[
+ \mathbb E T_n-I_n=\frac5{4n}+O(n^{-2}).
+\]
+The expectations equal $2\mathbb E D_{1,n}/n$ exactly in their respective
+models.
+\end{proposition}
+\begin{proof}
+With $k$ types missing, the distinct-sampling success rate is
+$k(2n-k-1)/(2(n-1))$. Summing mean holding times and using partial fractions,
+\[
+ \mathbb E T_n
+ =\sum_{k=1}^n\frac{2(n-1)}{k(2n-k-1)}
+ =\frac{2(n-1)}{2n-1}
+    \left(H_{2n-2}+\frac1{n-1}+\frac1n\right)
+ =\ell_n+\frac{5/4-\ell_n/2}{n}
+       +O\left(\frac{\log n}{n^2}\right).
+\]
+For replacement sampling the rate is $k(2n-k)/(2n)$, giving
+\[
+ \mathbb E T_n=H_{2n-1}+\frac1n
+ =\ell_n+\frac3{4n}+O(n^{-2}).
+\]
+Finally, the substitution $z=2n/(1+e^h)$ gives
+\[
+ I_n=\int_0^n\frac{1-e^{-z}}z\,dz
+      +\int_0^n\frac{1-e^{-z}}{2n-z}\,dz
+ =\ell_n-\int_0^n\frac{e^{-z}}{2n-z}\,dz+O(e^{-n}/n).
+\]
+Expanding the last integrand on $0\le z\le n$ with an integrable remainder
+shows that its integral is $1/(2n)+O(n^{-2})$. Subtraction proves both
+claims. Independence of the trial sequence and exponential interarrival
+times proves the stated equality of means.
+\end{proof}

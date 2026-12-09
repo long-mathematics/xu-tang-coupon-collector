@@ -1,0 +1,18 @@
+PASS: 2,054 exact rational arbitrary-state comparisons.
+PASS: global, exact-coefficient, subset, and Bonferroni bounds.
+Maximum observed error/global-bound ratio: 0.851760183424306
+Attained at (n, batch size, replacement, quotas): (4, 4, True, (3, 3, 3, 3))
+{"g": 2, "m": 2, "amplitude": 2.0000000000000004, "betas": [2.000000000000212, 8.30976472825003], "beta1_over_a": 4.154882364125014}
+{"n": 1000, "g": 2, "m": 2, "theorem_mean": 10.110762858359681, "fluid_mean": 10.8842551372948, "fluid_variance": 1.8785522693210623}
+{"n": 30000, "g": 2, "m": 2, "theorem_mean": 13.912328214167987, "fluid_mean": 14.503051837505136, "fluid_variance": 1.8297556029034183}
+{"g": 2, "m": 3, "amplitude": 2.0000000000000004, "betas": [2.0000000000002975, 8.309764728268476, 38.50221029628483], "beta1_over_a": 4.154882364134237}
+{"n": 2000, "g": 2, "m": 3, "theorem_mean": 12.234652094282184, "fluid_mean": 14.037095011587471, "fluid_variance": 2.0317722294887233}
+{"g": 3, "m": 2, "amplitude": 4.289652925203703, "betas": [4.289652925205495, 65.11684841963284], "beta1_over_a": 15.179980654621524}
+{"n": 30000, "g": 3, "m": 2, "theorem_mean": 14.675386860059206, "fluid_mean": 15.773948677765732, "fluid_variance": 1.7541788923317654}
+{"g": 1, "m": 2, "amplitude": 1.0, "betas": [1.0, 0.999999999999929], "beta1_over_a": 0.999999999999929}
+{"n": 1000, "g": 1, "m": 2, "theorem_mean": 9.417615677799736, "fluid_mean": 9.862412345326083, "fluid_variance": 1.9760250971526716}
+PASS: 102 independent solver comparisons with the baseline rational recursion.
+Exact-expression g=2 beta1/a: 4.154882364127684807277997538647099104566011571998765106
+{"one_copy_n": 100, "exact_minus_fluid": -0.011989421574022607, "leading_error": -0.011877665157247846}
+{"one_copy_n": 1000, "exact_minus_fluid": -0.0023407499994085867, "leading_error": -0.002339059062221808}
+{"one_copy_n": 10000, "exact_minus_fluid": -0.0003490578218219298, "leading_error": -0.00034903516087188307}

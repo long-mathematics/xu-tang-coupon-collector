@@ -141,3 +141,5 @@ sources are preserved outside this repository; their fingerprints are in
 
 Both PDFs are tracked. Build products and caches are ignored. Changes to
 mathematical claims must update the proof, the audit record and the PDF.
+
+[November manuscript and reproduction files](research/greedy-refinements/)
